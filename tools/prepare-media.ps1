@@ -51,8 +51,8 @@ function Resize-Bitmap($source, $w, $h) {
   $bitmap = New-Object System.Drawing.Bitmap $w, $h
   $g = [System.Drawing.Graphics]::FromImage($bitmap)
   $g.InterpolationMode = 'HighQualityBicubic'; $g.PixelOffsetMode = 'HighQuality'
-  # Transparent areas sit on the theme's light background (#FAFAFA), never on pure white.
-  $g.Clear([System.Drawing.ColorTranslator]::FromHtml('#FAFAFA'))
+  # Transparent areas sit on the theme's light background (#E9E9E6), never on pure white.
+  $g.Clear([System.Drawing.ColorTranslator]::FromHtml('#E9E9E6'))
   $g.DrawImage($source, 0, 0, $w, $h)
   $g.Dispose()
   $bitmap

@@ -45,6 +45,11 @@ export const smooth = {
     if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
     else window.scrollTo({ top: 0, behavior: 'instant' });
   },
+  // Back to the first frame, slowly, like a reel being rewound.
+  rewind() {
+    if (lenis) lenis.scrollTo(0, { duration: 2.2 });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  },
   // A slow, even glide to a part of the page.
   to(element) {
     if (lenis) lenis.scrollTo(element, { duration: 1.6, offset: -24 });

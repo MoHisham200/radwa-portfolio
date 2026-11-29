@@ -38,7 +38,7 @@ export function intro({ behind, onDone }) {
   const countdown = shot('count', h('div', { class: 'leader' }, hand, digits));
   const slate = shot('slate', h('p', { class: 'slate-card' },
     h('span', {}, `${broadcast.scene} 01`), h('span', {}, `${broadcast.take} 01`)));
-  const logoImage = logo('full', { class: 'intro-logo' });
+  const logoImage = logo('dark', { class: 'intro-logo' });
   const lamp = h('p', { class: 'intro-air' }, h('i', { 'aria-hidden': 'true' }), broadcast.onAir);
   const name = h('p', { class: 'intro-name' }, fullName);
   const live = shot('live', logoImage, lamp, name);

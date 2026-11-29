@@ -9,7 +9,7 @@
 .ab-hero { padding-top: 8rem; padding-bottom: clamp(3rem, 7vw, 5rem); }
 .ab-hero-grid { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
 .ab-hero-text { min-width: 0; }
-.ab-intro { font-family: var(--f-head); font-weight: 700; font-size: clamp(1.4rem, 3.6vw, 2.6rem); line-height: 1.35; }
+.ab-intro { font-family: var(--f-head); font-weight: 420; font-size: clamp(1.4rem, 3.6vw, 2.6rem); line-height: 1.35; }
 .ab-portrait { justify-self: center; width: min(100%, 21rem); padding: .8rem; background: var(--color-secondary); box-shadow: 0 32px 60px -28px rgb(var(--rgb-shade) / 60%); }
 .ab-portrait-picture { position: relative; }
 .ab-portrait-picture img { width: 100%; height: auto; filter: grayscale(1) contrast(1.06) brightness(.95); }
@@ -37,7 +37,7 @@
 .ab-columns { display: grid; gap: 2rem; align-items: start; }
 @media (min-width: 56rem) { .ab-columns { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4rem; } }
 .ab-degree { display: grid; gap: .6rem; }
-.ab-degree h3 { font-family: var(--f-head); font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.55rem); line-height: 1.35; }
+.ab-degree h3 { font-family: var(--f-head); font-weight: 420; font-size: clamp(1.15rem, 2.4vw, 1.55rem); line-height: 1.35; }
 .ab-degree p { color: var(--color-text-muted); }
 .ab-degree .ab-period { color: var(--color-primary); }
 .ab-skills { display: flex; flex-wrap: wrap; gap: .65rem; margin: 0; padding: 0; list-style: none; }

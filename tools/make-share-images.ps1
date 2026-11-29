@@ -12,7 +12,7 @@ foreach ($icon in @(@('favicon-32', 32, 0.0), @('favicon-192', 192, 0.04), @('ap
   $bitmap = New-Object System.Drawing.Bitmap $size, $size
   $g = [System.Drawing.Graphics]::FromImage($bitmap)
   $g.InterpolationMode = 'HighQualityBicubic'; $g.PixelOffsetMode = 'HighQuality'
-  $g.Clear([System.Drawing.ColorTranslator]::FromHtml('#FAFAFA'))
+  $g.Clear([System.Drawing.ColorTranslator]::FromHtml('#E9E9E6'))
   $room = $size * (1 - 2 * $margin)
   $scale = [Math]::Min($room / $logo.Width, $room / $logo.Height)
   $w = [float]($logo.Width * $scale); $h = [float]($logo.Height * $scale)
@@ -29,15 +29,15 @@ $html = @"
 <!doctype html><meta charset="utf-8">
 <link rel="stylesheet" href="$(& $url 'src\styles\tokens.css')">
 <style>
-@font-face { font-family: 'OG Head'; src: url('$(& $url 'public\fonts\syne\syne-400-800.woff2')'); }
+@font-face { font-family: 'OG Head'; src: url('$(& $url 'public\fonts\geologica\geologica-100-900.woff2')'); }
 @font-face { font-family: 'OG Mono'; src: url('$(& $url 'public\fonts\jetbrains-mono\jetbrains-mono-100-800.woff2')'); }
 html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--burgundy); }
 body { display: grid; place-items: center; }
 .sheet { box-sizing: border-box; width: 1096px; height: 526px; display: grid; grid-template-columns: 330px 1fr; align-items: center; gap: 48px; padding: 48px 56px; background: var(--paper); color: var(--ink); box-shadow: 0 0 0 6px var(--burgundy); }
 .mark { display: grid; place-items: center; width: 330px; height: 300px; background: var(--color-background); }
 .mark img { width: 300px; height: auto; }
-h1 { margin: 0; font: 800 68px/1.02 'OG Head', sans-serif; }
-.name { margin: 22px 0 0; padding-top: 20px; border-top: 4px double var(--ink); font: 700 40px/1.2 'OG Head', sans-serif; color: var(--burgundy); }
+h1 { margin: 0; font: 300 76px/1.05 'OG Head', sans-serif; }
+.name { margin: 22px 0 0; padding-top: 20px; border-top: 4px double var(--ink); font: 400 40px/1.2 'OG Head', sans-serif; color: var(--burgundy); }
 .role, .edition { margin: 14px 0 0; font: 600 20px/1.6 'OG Mono', monospace; letter-spacing: .06em; }
 .edition { font-size: 15px; color: var(--muted); }
 </style>

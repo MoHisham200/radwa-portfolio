@@ -1,6 +1,6 @@
 /* Work: SELECTED WORK. Mobile first: 1 column, 2 on tablets, 4 on wide screens. */
 .wk-head { display: grid; justify-items: center; gap: 1.25rem; padding-top: 8.5rem; padding-bottom: clamp(2.5rem, 5vw, 3.5rem); text-align: center; }
-.wk-heading { font-family: var(--f-head); font-weight: var(--head-weight); font-size: clamp(2.2rem, 10vw, 6.5rem); line-height: 1; letter-spacing: -.01em; text-transform: uppercase; }
+.wk-heading { font-family: var(--f-head); font-weight: var(--head-weight); font-size: clamp(2.2rem, 10vw, 6.5rem); line-height: 1; letter-spacing: var(--head-track); text-transform: uppercase; }
 .wk-sub { max-width: 44ch; font: 500 clamp(.72rem, 2.2vw, .875rem)/1.8 var(--f-detail); letter-spacing: .16em; text-transform: uppercase; color: var(--color-text-muted); }
 
 /* ---------- Grid ---------- */

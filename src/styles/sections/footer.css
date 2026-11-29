@@ -1,20 +1,47 @@
-/* Footer: closing titles on black. Mobile first. */
-.footer { background: var(--color-secondary); color: var(--color-background); padding-block: clamp(3.5rem, 7vw, 5.5rem) calc(2rem + env(safe-area-inset-bottom)); }
-.ft-signoff { padding-bottom: 1.5rem; border-bottom: 1px solid rgb(var(--rgb-cream) / 16%); font: 500 var(--fs-label)/1.6 var(--f-detail); letter-spacing: .24em; text-align: center; text-transform: uppercase; color: rgb(var(--rgb-cream) / 70%); }
-.ft-grid { display: grid; gap: 2.5rem; justify-items: center; padding-block: clamp(2.5rem, 6vw, 4rem); text-align: center; }
+/* Footer: end titles on black. Mobile first. */
+.footer { background: var(--color-secondary); color: var(--color-background); padding-block: clamp(4rem, 8vw, 6rem) calc(2rem + env(safe-area-inset-bottom)); }
+.footer > .wrap { position: relative; z-index: 2; }
+/* A projector beam from above, slowly breathing. */
+.ft-beam { position: absolute; left: 50%; top: -10%; z-index: 0; width: min(120%, 70rem); height: 85%; transform: translateX(-50%); background: conic-gradient(from 155deg at 50% 0, transparent, rgb(var(--rgb-cream) / 9%) 22deg, transparent 50deg); opacity: .6; pointer-events: none; }
+.motion .rolling .ft-beam, .motion .footer.rolling .ft-beam { animation: ft-breathe 7s ease-in-out infinite; }
+@keyframes ft-breathe { 50% { opacity: 1; } }
+/* A thin strip of film running along the top edge. */
+.ft-strip { position: absolute; left: 0; top: 0; z-index: 1; width: calc(100% + 4rem); height: 1.1rem; border-block: 1px solid rgb(var(--rgb-cream) / 22%); background: repeating-linear-gradient(90deg, transparent 0 .6rem, rgb(var(--rgb-cream) / 55%) .6rem 1.2rem, transparent 1.2rem 2rem) 0 50% / 100% .45rem no-repeat; }
+.motion .footer.rolling .ft-strip { animation: ft-run 2.4s linear infinite; }
+@keyframes ft-run { to { transform: translateX(-2rem); } }
+
+.ft-signoff { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgb(var(--rgb-cream) / 16%); font: 500 var(--fs-label)/1.6 var(--f-detail); letter-spacing: .24em; text-align: center; text-transform: uppercase; color: rgb(var(--rgb-cream) / 72%); }
+.ft-clock { font-variant-numeric: tabular-nums; letter-spacing: .14em; }
+
+/* Rolling end credits. */
+.ft-window { height: 15rem; margin-block: 2rem; overflow: hidden; text-align: center; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+.ft-roll-set { display: grid; gap: .55rem; padding-bottom: 5rem; }
+.ft-roll-name { font-family: var(--f-head); font-weight: 250; font-size: clamp(2rem, 7vw, 3.75rem); line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; }
+.ft-roll-role { font: 500 .75rem/1.8 var(--f-detail); letter-spacing: .28em; color: rgb(var(--rgb-cream) / 76%); }
+.ft-roll-head { margin-top: 1.5rem; font: 500 .625rem/1.8 var(--f-detail); letter-spacing: .34em; color: rgb(var(--rgb-cream) / 55%); }
+.ft-roll-work { font-family: var(--f-head); font-weight: 300; font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase; }
+.motion .footer .ft-roll { animation: ft-credits 34s linear infinite; animation-play-state: paused; }
+.motion .footer.rolling .ft-roll { animation-play-state: running; }
+@media (hover: hover) { .motion .footer.rolling .ft-window:hover .ft-roll { animation-play-state: paused; } }
+@keyframes ft-credits { to { transform: translateY(-50%); } }
+/* Without motion the credits are simply listed once. */
+html:not(.motion) .ft-window { height: auto; -webkit-mask-image: none; mask-image: none; }
+html:not(.motion) .ft-roll-set + .ft-roll-set { display: none; }
+html:not(.motion) .ft-roll-set { padding-bottom: 0; }
+
+.ft-grid { display: grid; gap: 2.5rem; justify-items: center; padding-block: clamp(2.5rem, 6vw, 4rem); border-top: 1px solid rgb(var(--rgb-cream) / 16%); text-align: center; }
 .ft-brand { display: grid; justify-items: inherit; gap: 1.25rem; }
-/* The logo's black stays black, so on the black footer it sits on a small light plate. */
-.ft-logo { display: inline-block; padding: .65rem .85rem; border-radius: 2px; background: var(--color-background); }
-.ft-logo img { width: 11rem; height: auto; }
+.ft-logo { display: inline-block; }
+.ft-logo img { width: 13rem; height: auto; }
 .ft-brand p { max-width: 32ch; font: 400 .75rem/1.8 var(--f-detail); letter-spacing: .12em; text-transform: uppercase; color: rgb(var(--rgb-cream) / 65%); }
 .ft-nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; margin: 0; padding: 0; list-style: none; }
-.ft-nav a { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; font: 500 .9375rem/1.4 var(--f-body); text-decoration: underline transparent 1px; text-underline-offset: .45em; transition: text-decoration-color var(--t-hover) ease; }
-@media (hover: hover) { .ft-nav a:hover { text-decoration-color: currentColor; } }
-.ft-nav a:focus-visible { text-decoration-color: currentColor; }
+.ft-nav a { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; font: 350 .9375rem/1.4 var(--f-body); text-decoration: none; background: linear-gradient(var(--color-primary), var(--color-primary)) left calc(100% - .55rem) / 0% 2px no-repeat; transition: background-size .5s var(--e-out); }
+@media (hover: hover) { .ft-nav a:hover { background-size: 100% 2px; } }
+.ft-nav a:focus-visible { background-size: 100% 2px; }
+.ft-rewind-row { display: flex; justify-content: center; padding-bottom: 2.5rem; }
+.ft-rewind, .ft-toggle { min-height: 2.9rem; padding: 0 1.5rem; border: 1px solid rgb(var(--rgb-cream) / 35%); border-radius: 2px; background-color: transparent; color: inherit; font: 500 .6875rem/1.4 var(--f-detail); letter-spacing: .24em; text-transform: uppercase; }
 .ft-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem; padding-top: 1.5rem; border-top: 1px solid rgb(var(--rgb-cream) / 16%); }
 .ft-credit { font: 500 .75rem/1.6 var(--f-detail); letter-spacing: .24em; text-transform: uppercase; }
-.ft-toggle { min-height: 2.75rem; padding: 0 1.25rem; border: 1px solid rgb(var(--rgb-cream) / 35%); border-radius: 2px; background: transparent; color: inherit; font: 500 .6875rem/1.4 var(--f-detail); letter-spacing: .18em; text-transform: uppercase; transition: border-color var(--t-hover) ease, background-color var(--t-hover) ease; }
-@media (hover: hover) { .ft-toggle:hover { border-color: var(--color-background); background: var(--color-primary); } }
 @media (min-width: 56rem) {
   .ft-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr); justify-items: start; align-items: start; text-align: left; gap: 3rem; }
   .ft-nav ul { flex-direction: column; justify-content: flex-start; }

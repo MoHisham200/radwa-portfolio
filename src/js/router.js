@@ -12,6 +12,7 @@ import { createTransition } from './transition.js';
 import { preload } from './preload.js';
 import { mountStrips } from './ticker.js';
 import { smooth } from './smooth.js';
+import { initFx, mountFx } from './fx.js';
 import { home } from './pages/home.js';
 import { work } from './pages/work.js';
 import { project } from './pages/project.js';
@@ -48,7 +49,7 @@ function render() {
   main.replaceChildren(view);
   smooth.toTop();
   document.title = route === 'home' ? page.title : `${page.title} · ${site.hero.masthead}`;
-  cleanups = [mountMotion(view), mountStrips(view), watchVideos(view), page.mount?.(view), page.destroy].filter(Boolean);
+  cleanups = [mountMotion(view), mountStrips(view), watchVideos(view), page.mount?.(view), mountFx(view), page.destroy].filter(Boolean);
   const stage = view.querySelector('.hero');
   return () => stage?.classList.add('on-stage');
 }
@@ -85,6 +86,7 @@ nav.setCurrent(entryFor(routeName()) ? 'work' : routeName());
 const play = render();
 preload.start();
 smooth.start();
+initFx();
 // The intro plays on every load. "?intro=0" is only for testing.
 const arrive = () => requestAnimationFrame(() => { play(); nav.enter(); });
 if (new URLSearchParams(location.search).get('intro') === '0') arrive();

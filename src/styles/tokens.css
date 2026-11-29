@@ -1,7 +1,6 @@
 /* The one place for colours, fonts and sizes. See docs/art-direction.md.
-   No pure white anywhere: the lightest colour is #FAFAFA. */
-@font-face { font-family: 'Syne'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/fonts/syne/syne-400-800.woff2) format('woff2'); }
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/inter/inter-100-900.woff2) format('woff2'); }
+   No pure white anywhere: the lightest colour is #E9E9E6. */
+@font-face { font-family: 'Geologica'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/geologica/geologica-100-900.woff2) format('woff2'); }
 @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url(/fonts/jetbrains-mono/jetbrains-mono-100-800.woff2) format('woff2'); }
 
 :root {
@@ -10,13 +9,13 @@
   /* ---------- Theme ---------- */
   --color-primary: #6B1C23; /* burgundy, the logo colour */
   --color-secondary: #1A1A1A;
-  --color-background: #FAFAFA;
-  --color-surface: #F2F2F2;
+  --color-background: #E9E9E6;
+  --color-surface: #E0E0DD;
   --color-text: #1A1A1A;
-  --color-text-muted: #666666;
+  --color-text-muted: #565654;
   --color-accent: #2D4A3E; /* dark green, used sparingly */
-  --color-line: #D6D6D6; /* rules and quiet details */
-  --color-soft: #E4E4E4; /* soft accent on dark */
+  --color-line: #C6C6C3; /* rules and quiet details */
+  --color-soft: #D6D6D3; /* soft accent on dark */
 
   /* Names the components use, all taken from the theme above. */
   --paper: var(--color-surface);
@@ -41,24 +40,24 @@
   /* The same colours as channels, for see-through shades: rgb(var(--rgb-ink) / 40%). */
   --rgb-shade: 0 0 0;
   --rgb-ink: 26 26 26;
-  --rgb-paper: 242 242 242;
-  --rgb-cream: 250 250 250;
-  --rgb-blush: 228 228 228;
+  --rgb-paper: 224 224 221;
+  --rgb-cream: 233 233 230;
+  --rgb-blush: 214 214 211;
   --rgb-lamp: 107 28 35;
   --rgb-black: 26 26 26;
   --rgb-tube: 10 5 4; /* picture tube */
 
   /* ---------- Fonts (self-hosted in public/fonts) ---------- */
-  --f-head: 'Syne', 'Arial Black', sans-serif;
-  --f-body: 'Inter', Arial, sans-serif;
+  --f-head: 'Geologica', 'Segoe UI', sans-serif;
+  --f-body: 'Geologica', 'Segoe UI', sans-serif;
   --f-detail: 'JetBrains Mono', Consolas, monospace;
 
-  /* Headline settings that belong to Syne (a wide face, so a little smaller). */
-  --head-weight: 800;
-  --head-lh: 1.04;
-  --head-track: -.01em;
-  --head-scale: .88;
-  --mast-scale: .8;
+  /* Headline settings for Geologica: light weights, a little air between capitals. */
+  --head-weight: 380;
+  --head-lh: 1.1;
+  --head-track: .012em;
+  --head-scale: 1;
+  --mast-scale: 1;
 
   /* ---------- Type scale (fluid) ---------- */
   --fs-mast: clamp(3.4rem, 12.4vw, 10.25rem);
@@ -81,9 +80,4 @@
   --tv-wide: 38rem;
 
   --ease: cubic-bezier(.2, .75, .2, 1);
-}
-
-/* Syne is wide: on the smallest phones long words would not fit their column. */
-@media (max-width: 23.5rem) {
-  :root { --head-scale: .8; --fs-h3: 1.18rem; }
 }

@@ -66,7 +66,7 @@ function selectedWork() {
   const track = h('ul', { class: 'reel-track' }, projects.map((p) =>
     h('li', { class: 'reel-card' },
       h('a', { class: 'reel-link', href: `#${p.slug}` },
-        h('span', { class: 'reel-frame' }, picture(coverOf(p.slug), '', { sizes: '(max-width: 56rem) 72vw, 22rem' })),
+        h('span', { class: 'reel-frame fx-photo' }, picture(coverOf(p.slug), '', { sizes: '(max-width: 56rem) 72vw, 22rem' })),
         h('span', { class: 'reel-meta' },
           h('span', { class: 'reel-no' }, storyNo(p)),
           h('span', { class: 'reel-name' }, p.name),

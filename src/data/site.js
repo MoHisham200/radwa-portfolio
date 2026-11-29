@@ -135,6 +135,7 @@ export const site = {
     skipIntro: 'Skip intro',
     menu: 'Menu',
     homeLink: 'Radwa Broadcast home',
+    rewind: 'REWIND',
     pauseMotion: 'Pause motion',
     resumeMotion: 'Resume motion',
     nextChannel: 'Next channel',

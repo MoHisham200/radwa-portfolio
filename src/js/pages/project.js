@@ -78,7 +78,7 @@ function footage(p) {
 // each at its own shape.
 function frontPages(p, viewer, images) {
   const cells = images.map((image, i) => {
-    const button = h('button', { type: 'button', class: 'pj-shot', 'aria-label': `${p.name} ${site.ui.design} ${i + 1}` },
+    const button = h('button', { type: 'button', class: 'pj-shot fx-photo', 'aria-label': `${p.name} ${site.ui.design} ${i + 1}` },
       picture(image, '', { sizes: '(max-width: 26rem) 90vw, (max-width: 56rem) 45vw, 22rem' }));
     button.addEventListener('click', () => viewer.open(i, button));
     return h('li', { 'data-fade': '' }, button);

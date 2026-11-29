@@ -11,7 +11,8 @@ Add-Type -AssemblyName System.Drawing
 Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
 using System; using System.Drawing; using System.Drawing.Imaging; using System.Drawing.Drawing2D; using System.Runtime.InteropServices;
 public static class LogoCutter {
-  public static string Run(string source, string folder) {
+  public static string Run(string source, string folder, int lightInk) {
+    string suffix = lightInk == 1 ? "-dark" : "";
     using (var input = new Bitmap(source)) {
       int w = input.Width, h = input.Height;
       var data = input.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
@@ -58,11 +59,12 @@ public static class LogoCutter {
           if (a <= 0) continue;
           // Black over brush stays black; the brush alone is burgundy.
           double share = q / (k + q);
-          op[d + 2] = (byte)Math.Round(0x6B * share); op[d + 1] = (byte)Math.Round(0x1C * share); op[d] = (byte)Math.Round(0x23 * share);
+          double rest = (1 - share) * lightInk;
+          op[d + 2] = (byte)Math.Round(0x6B * share + 0xE9 * rest); op[d + 1] = (byte)Math.Round(0x1C * share + 0xE9 * rest); op[d] = (byte)Math.Round(0x23 * share + 0xE6 * rest);
           op[d + 3] = (byte)Math.Round(a * 255);
         }
         Marshal.Copy(op, 0, o.Scan0, op.Length); full.UnlockBits(o);
-        full.Save(folder + "\\radwa-logo.png", ImageFormat.Png);
+        full.Save(folder + "\\radwa-logo" + suffix + ".png", ImageFormat.Png);
         int sw = 320, sh = (int)Math.Round(box.Height * 320.0 / box.Width);
         using (var small = new Bitmap(sw, sh, PixelFormat.Format32bppArgb))
         using (var g = Graphics.FromImage(small)) {
@@ -71,7 +73,7 @@ public static class LogoCutter {
             attrs.SetWrapMode(WrapMode.TileFlipXY);
             g.DrawImage(full, new Rectangle(0, 0, sw, sh), 0, 0, box.Width, box.Height, GraphicsUnit.Pixel, attrs);
           }
-          small.Save(folder + "\\radwa-logo-small.png", ImageFormat.Png);
+          if (lightInk == 0) small.Save(folder + "\\radwa-logo-small.png", ImageFormat.Png);
         }
       }
       return String.Format("{0}x{1} (brush {2:F0},{3:F0},{4:F0}; Arabic line removed below y={5})", box.Width, box.Height, brush[0], brush[1], brush[2], wordBottom);
@@ -83,5 +85,7 @@ $root = (Get-Location).Path
 $source = Get-ChildItem "$root\content\brand" -File -Filter *.jpeg | Where-Object BaseName -notlike 'radwa*' | Sort-Object LastWriteTime | Select-Object -Last 1
 $folder = Join-Path $root 'public\img\logo'
 New-Item -ItemType Directory -Force $folder | Out-Null
-"logo cut to " + [LogoCutter]::Run($source.FullName, $folder)
+"logo cut to " + [LogoCutter]::Run($source.FullName, $folder, 0)
+# For black backgrounds.
+[void][LogoCutter]::Run($source.FullName, $folder, 1)
 Get-ChildItem $folder | ForEach-Object { "{0}  {1:N0} KB" -f $_.Name, ($_.Length / 1KB) }
