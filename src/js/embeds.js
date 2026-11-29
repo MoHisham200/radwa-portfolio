@@ -45,6 +45,7 @@ export function staticBurst(canvas, midway, done, duration = time.staticBurst) {
 export function video(src, name) {
   const el = h('video', { src: `${src}#t=0.1`, loop: true, playsinline: true, preload: 'metadata', 'aria-label': name, disablepictureinpicture: true });
   el.muted = true;
+  el.setAttribute('muted', '');
   return el;
 }
 

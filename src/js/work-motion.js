@@ -35,8 +35,15 @@ export function workMotion(view, { grid, items }) {
       gsap.set(items, { opacity: 0, y: 40 });
       entrance = ScrollTrigger.batch(items, {
         start: 'top 90%', once: true,
-        onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 1.1, ease: 'power2.out', stagger: 0.16, overwrite: true }),
+        onEnter: (batch) => {
+          gsap.to(batch, { opacity: 1, y: 0, duration: 1.1, ease: 'power2.out', stagger: 0.16, overwrite: true });
+          // Each strip opens from its middle, like a gate in a projector.
+          gsap.fromTo(batch.map((item) => item.querySelector('.wk-strip')), { clipPath: 'inset(0% 50% 0% 50%)' },
+            { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power3.inOut', stagger: 0.16, clearProps: 'clipPath' });
+        },
       });
+      view.querySelectorAll('[data-close]').forEach((el) => gsap.from(el, { opacity: 0, y: 34, duration: 1.2, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
     });
   }
 

@@ -72,6 +72,8 @@ function footage(p) {
       kicker('h2', site.sections.footage),
       tall.length ? h('div', { 'data-fade': '' }, reels(tall, p.name)) : null,
       wide.map((set) => h('div', { class: 'pj-wide', 'data-fade': '' }, set))));
+  // Media events do not bubble, so they are caught on the way down.
+  ['play', 'pause'].forEach((type) => section.addEventListener(type, sound.sync, true));
   return section;
 }
 // On black: the carousel to leaf through the designs, then all of them in columns,

@@ -41,9 +41,16 @@
 .wk-year { font: 500 .75rem/1.4 var(--f-detail); letter-spacing: .12em; color: var(--color-text-muted); }
 
 .wk-body { padding-bottom: clamp(4rem, 8vw, 6rem); }
-.wk-intro { display: grid; justify-items: center; gap: 1rem; padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid rgb(var(--rgb-ink) / 12%); text-align: center; }
-.wk-intro p { max-width: 52ch; font-size: var(--fs-lead); line-height: 1.75; color: var(--color-text-muted); }
-
-/* The smallest phones: the long words of Syne stay inside the screen. */
+/* ---------- Closing scene: her words on black, in one measured column ---------- */
+.wk-close { background: var(--color-secondary); color: var(--color-background); }
+.wk-close :focus-visible { outline-color: var(--color-background); }
+.wk-close-band { border-bottom: 1px solid rgb(var(--rgb-cream) / 16%); }
+.wk-close-body { display: grid; justify-items: center; gap: 2rem; padding-block: clamp(4.5rem, 10vw, 8rem); text-align: center; }
+.wk-close-body::before { content: ""; width: 1px; height: 4rem; background: linear-gradient(transparent, var(--color-primary)); }
+.wk-close-body p { max-width: 34ch; font-family: var(--f-head); font-weight: 250; font-size: clamp(1.3rem, 3.2vw, 2.2rem); line-height: 1.55; }
+.wk-close-body p + p { padding-top: 2rem; background: linear-gradient(var(--color-primary), var(--color-primary)) top center / 3rem 2px no-repeat; color: rgb(var(--rgb-cream) / 76%); font-size: clamp(1.1rem, 2.4vw, 1.6rem); }
+.wk-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; min-width: 13rem; margin-top: 1rem; padding: .8rem 1.9rem; border: 1px solid var(--color-background); border-radius: 2px; font: 600 var(--fs-label)/1.4 var(--f-detail); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; }
+.wk-close + * { border-top: 1px solid rgb(var(--rgb-cream) / 12%); }
+/* The smallest phones: the long words stay inside the screen. */
 .wk-head { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 23rem) { .wk-heading { font-size: 1.75rem; } }

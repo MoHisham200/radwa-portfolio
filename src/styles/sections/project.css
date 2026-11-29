@@ -31,6 +31,14 @@
 .reels-track::-webkit-scrollbar { display: none; }
 .reel-slide { display: grid; justify-items: center; align-content: center; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
 .reel-slide .tv-tall { width: min(100%, var(--reel-w)); }
+/* Phones: the reels sit side by side and are swiped sideways, the next one peeking in. */
+@media (max-width: 47.99rem) {
+  .reels { grid-template-columns: minmax(0, 1fr); }
+  .reels-track { display: flex; align-items: flex-start; gap: .75rem; width: 100%; height: auto; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+  .reel-slide { flex: 0 0 74%; align-content: start; height: auto; }
+  .reel-slide .tv-tall { width: 100%; }
+}
+@media (min-width: 30rem) and (max-width: 47.99rem) { .reel-slide { flex-basis: 47%; } }
 .pj-wide { display: flex; justify-content: center; margin-top: 3rem; }
 .pj-sound { min-height: 2.75rem; padding: 0 1rem; border: 0; background: none; color: var(--color-primary); font: 500 .75rem/1.4 var(--f-detail); letter-spacing: .14em; text-transform: uppercase; text-decoration: underline; text-underline-offset: .35em; }
 

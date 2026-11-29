@@ -7,6 +7,8 @@ import { media } from '../../data/media.js';
 import { h } from '../dom.js';
 import { coverOf, picture } from '../parts.js';
 import { workMotion } from '../work-motion.js';
+import { about } from '../../data/about.js';
+import { band } from '../ticker.js';
 
 // The cover first, then the next two upright or square designs, so every frame fits its strip.
 function shots(slug) {
@@ -43,7 +45,11 @@ export function work() {
         h('p', { class: 'wk-sub' }, site.work.title)),
       h('div', { class: 'wrap wk-body' }, grid),
       // Her introduction to the archive, word for word.
-      h('div', { class: 'wrap wk-intro' }, site.work.paragraphs.map((text) => h('p', {}, text))),
+      h('section', { class: 'wk-close' },
+        band(projects.map((p) => p.name), { cls: 'home-ticker-thin wk-close-band', speed: 24 }),
+        h('div', { class: 'wrap wk-close-body' },
+          site.work.paragraphs.map((text) => h('p', { 'data-close': '' }, text)),
+          h('a', { class: 'wk-cta', href: '#contact', 'data-close': '' }, about.contactButton))),
     ],
     mount: (view) => workMotion(view, { grid, items }),
   };

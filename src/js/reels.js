@@ -1,31 +1,42 @@
-// REELS: a project's upright videos in one vertical, snapping viewer, plus one shared
+// REELS: a project's upright videos in one snapping viewer (vertical on wide screens, side by
+// side on phones), plus one shared
 // sound switch. The controls sit beside or under a screen, never on the picture.
 import { site } from '../data/site.js';
 import { h } from './dom.js';
 
 const pad = (n) => String(n).padStart(2, '0');
+const narrow = window.matchMedia('(max-width: 47.99rem)');
 const motionOn = () => document.documentElement.classList.contains('motion');
 
-// Every clip on the page starts muted; the switch turns sound on or off for all of them,
-// and only the clip being watched is playing.
+// Every clip on the page starts muted. The switch turns sound on or off, and only one clip is
+// ever heard: the one whose switch was pressed, otherwise the first one playing.
 export function soundSwitch(root) {
   let muted = true;
+  let chosen = null;
   const buttons = [];
   const apply = () => {
-    root().forEach((player) => { player.muted = muted; });
+    const players = [...root()];
+    const heard = chosen && !chosen.paused ? chosen : players.find((player) => !player.paused) ?? chosen;
+    players.forEach((player) => { player.muted = muted || player !== heard; });
     buttons.forEach((button) => {
       button.setAttribute('aria-pressed', String(!muted));
       button.textContent = muted ? site.social.soundOn : site.social.soundOff;
     });
   };
-  return () => {
+  const make = () => {
     const button = h('button', { type: 'button', class: 'pj-sound', 'aria-pressed': 'false' }, site.social.soundOn);
-    button.addEventListener('click', () => { muted = !muted; apply(); });
+    button.addEventListener('click', () => {
+      chosen = button.parentElement?.querySelector('video') ?? null;
+      muted = !muted;
+      apply();
+    });
     buttons.push(button);
     return button;
   };
+  // Called when any clip starts or stops, so the sound moves with the clip being watched.
+  make.sync = apply;
+  return make;
 }
-
 // sets: ready TV screens, in order.
 export function reels(sets, projectName) {
   const slides = sets.map((set, i) => h('li', { class: 'reel-slide', 'data-index': i }, set));
@@ -36,6 +47,13 @@ export function reels(sets, projectName) {
   const arrow = (word, sign) => h('button', { type: 'button', class: 'car-arrow', 'aria-label': word }, sign);
   const up = arrow(site.social.previous, '↑');
   const down = arrow(site.social.next, '↓');
+  // Phones run the reels sideways, so the arrows point that way too.
+  const point = () => {
+    up.textContent = narrow.matches ? '←' : '↑';
+    down.textContent = narrow.matches ? '→' : '↓';
+  };
+  point();
+  narrow.addEventListener('change', point);
   const show = (i) => {
     index = i;
     position.textContent = `${pad(i + 1)} / ${pad(slides.length)}`;
@@ -44,12 +62,13 @@ export function reels(sets, projectName) {
   };
   const go = (i) => {
     const to = Math.max(0, Math.min(slides.length - 1, i));
-    track.scrollTo({ top: slides[to].offsetTop - slides[0].offsetTop, behavior: motionOn() ? 'smooth' : 'instant' });
+    const where = narrow.matches ? { left: slides[to].offsetLeft - slides[0].offsetLeft } : { top: slides[to].offsetTop - slides[0].offsetTop };
+    track.scrollTo({ ...where, behavior: motionOn() ? 'smooth' : 'instant' });
   };
   up.addEventListener('click', () => go(index - 1));
   down.addEventListener('click', () => go(index + 1));
   track.addEventListener('keydown', (event) => {
-    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    const step = (narrow.matches ? { ArrowRight: 1, ArrowLeft: -1 } : { ArrowDown: 1, ArrowUp: -1 })[event.key];
     if (!step) return;
     event.preventDefault();
     go(index + step);
