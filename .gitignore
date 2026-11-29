@@ -1,0 +1,25 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local environment and logs
+.env
+.env.*
+*.log
+
+# OS and local tool files
+.DS_Store
+Thumbs.db
+.claude/
+.vscode/
+
+# Raw client media: never committed (only optimized assets in public/ are).
+# Keep a separate backup of this folder.
+/content/
+
+# Third-party inspiration file: not our work, never publish it
+/reference/
+
+# Private working notes: kept on the owner's computer only
+CLAUDE.md
+docs/

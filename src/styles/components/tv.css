@@ -1,0 +1,33 @@
+/* Video screens in a dark cabinet. Two shapes only (9:16 and 16:9). Labels and controls
+   live on the cabinet, never on the screen, so the picture is never covered or cropped. */
+.tv { display: grid; gap: .6rem; padding: .75rem .75rem .65rem; border: 1px solid var(--cabinet-metal-dark); border-radius: .5rem; background: var(--color-secondary); color: var(--color-background); box-shadow: inset 0 1px 0 rgb(var(--rgb-cream) / 12%), 0 22px 36px -18px rgb(var(--rgb-shade) / 60%); }
+.tv :focus-visible { outline-color: var(--color-background); }
+.tv-tall { width: min(100%, var(--tv-tall)); }
+.tv-wide { width: min(100%, var(--tv-wide)); }
+.tv-top, .tv-bottom { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font: 500 .72rem/1.3 var(--f-detail); letter-spacing: .12em; }
+.tv-rec { display: inline-flex; align-items: center; gap: .4rem; padding: .12rem .5rem; border: 1px solid var(--color-primary); border-radius: 2px; }
+.tv-rec i { width: .4rem; height: .4rem; border-radius: 50%; background: var(--color-primary); }
+
+/* Square-cornered screen with the exact ratio. The matte carries the light scanlines. */
+.tv-screen { position: relative; width: 100%; background: repeating-linear-gradient(rgb(var(--rgb-cream) / 5%) 0 1px, transparent 1px 4px), var(--color-secondary); outline: 1px solid rgb(var(--rgb-cream) / 14%); }
+.tv-tall .tv-screen { aspect-ratio: 9 / 16; }
+.tv-wide .tv-screen { aspect-ratio: 16 / 9; }
+.tv-screen > video, .tv-screen > img, .tv-screen > iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border: 0; }
+.tv-static { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; opacity: 0; pointer-events: none; image-rendering: pixelated; }
+.tv-static.on { opacity: .35; }
+
+.tv-bottom { min-height: 2.75rem; }
+.tv-title { min-width: 0; line-height: 1.35; }
+.tv-btn { flex: none; min-width: 4.4rem; min-height: 2.75rem; padding: 0 .7rem; border: 1px solid rgb(var(--rgb-cream) / 40%); border-radius: 2px; background: transparent; color: var(--color-background); font: inherit; text-transform: uppercase; transition: background-color var(--t-hover) ease, border-color var(--t-hover) ease; }
+@media (hover: hover) { .tv-btn:hover { border-color: var(--color-primary); background: var(--color-primary); } }
+
+/* Click-to-load facade for Instagram and TikTok. */
+.facade { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1rem; border: 0; background: radial-gradient(circle at 50% 40%, rgb(var(--rgb-primary) / 55%), var(--color-secondary) 75%); color: var(--color-background); text-align: center; font: 500 var(--fs-label)/1.6 var(--f-detail); letter-spacing: .1em; text-transform: uppercase; }
+.facade-play { display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border: 1px solid var(--color-background); border-radius: 50%; transition: background-color var(--t-hover) ease, color var(--t-hover) ease; }
+.facade-play::before { content: ""; margin-left: .25rem; border-block: .55rem solid transparent; border-left: .9rem solid currentColor; }
+@media (hover: hover) { .facade:hover .facade-play { background: var(--color-background); color: var(--color-secondary); } }
+.facade:focus-visible { outline-offset: -6px; }
+.facade strong { font-family: var(--f-head); font-weight: var(--head-weight); font-size: 1.25rem; letter-spacing: 0; text-transform: none; }
+.tv-external { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; color: inherit; font: 500 var(--fs-label)/1.4 var(--f-detail); letter-spacing: .06em; }
+.tv-unit { display: grid; justify-items: center; align-content: start; gap: .25rem; width: min(100%, var(--tv-tall)); }
+.tv-unit-wide { width: min(100%, var(--tv-wide)); }

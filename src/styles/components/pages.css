@@ -1,0 +1,2 @@
+/* The running timecode on the Home story frame. */
+.timecode { font: 400 var(--fs-label)/1 var(--f-detail); font-variant-numeric: tabular-nums; color: var(--muted); }

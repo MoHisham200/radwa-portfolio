@@ -1,0 +1,26 @@
+/* Motion uses transform and opacity only.
+   .motion is set on <html> when motion is allowed; without it everything is static. */
+@keyframes rise { from { opacity: 0; transform: translateY(1.4rem); } to { opacity: 1; transform: none; } }
+
+/* Reveal on scroll (IntersectionObserver adds .in). */
+.motion [data-reveal] { opacity: 0; transform: translateY(1.8rem); transition: opacity var(--t-reveal) var(--e-out), transform var(--t-reveal) var(--e-out); transition-delay: calc(var(--d, 0) * var(--t-reveal-stagger)); }
+.motion [data-reveal].in { opacity: 1; transform: none; }
+
+/* Headlines arrive word by word. */
+.word { display: inline-block; }
+.motion [data-split] .word { opacity: 0; transform: translateY(.45em); transition: opacity var(--t-word) var(--e-out), transform var(--t-word) var(--e-out); transition-delay: calc(var(--i) * var(--t-word-stagger)); }
+.motion [data-split].in .word { opacity: 1; transform: none; }
+
+/* Hero entrance, in order. Starts when the intro leaves (.on-stage). */
+.motion .hero [data-enter] { opacity: 0; }
+.motion .hero.on-stage [data-enter] { animation: rise var(--t-reveal) var(--e-out) both; animation-delay: calc(var(--d) * var(--t-reveal-stagger)); }
+
+html:not(.motion) { scroll-behavior: auto; }
+html:not(.motion) *, html:not(.motion) *::before, html:not(.motion) *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Skip layout and paint for sections that are still far below the screen. */
+.view > section.section:nth-child(n + 3) { content-visibility: auto; contain-intrinsic-size: auto 760px; }

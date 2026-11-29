@@ -1,0 +1,66 @@
+// REELS: a project's upright videos in one vertical, snapping viewer, plus one shared
+// sound switch. The controls sit beside or under a screen, never on the picture.
+import { site } from '../data/site.js';
+import { h } from './dom.js';
+
+const pad = (n) => String(n).padStart(2, '0');
+const motionOn = () => document.documentElement.classList.contains('motion');
+
+// Every clip on the page starts muted; the switch turns sound on or off for all of them,
+// and only the clip being watched is playing.
+export function soundSwitch(root) {
+  let muted = true;
+  const buttons = [];
+  const apply = () => {
+    root().forEach((player) => { player.muted = muted; });
+    buttons.forEach((button) => {
+      button.setAttribute('aria-pressed', String(!muted));
+      button.textContent = muted ? site.social.soundOn : site.social.soundOff;
+    });
+  };
+  return () => {
+    const button = h('button', { type: 'button', class: 'pj-sound', 'aria-pressed': 'false' }, site.social.soundOn);
+    button.addEventListener('click', () => { muted = !muted; apply(); });
+    buttons.push(button);
+    return button;
+  };
+}
+
+// sets: ready TV screens, in order.
+export function reels(sets, projectName) {
+  const slides = sets.map((set, i) => h('li', { class: 'reel-slide', 'data-index': i }, set));
+  const track = h('ul', { class: 'reels-track', tabindex: '0', 'aria-label': `${projectName} ${site.social.reels}` }, slides);
+
+  let index = 0;
+  const position = h('p', { class: 'reels-position', 'aria-live': 'polite' });
+  const arrow = (word, sign) => h('button', { type: 'button', class: 'car-arrow', 'aria-label': word }, sign);
+  const up = arrow(site.social.previous, '↑');
+  const down = arrow(site.social.next, '↓');
+  const show = (i) => {
+    index = i;
+    position.textContent = `${pad(i + 1)} / ${pad(slides.length)}`;
+    up.disabled = i === 0;
+    down.disabled = i === slides.length - 1;
+  };
+  const go = (i) => {
+    const to = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ top: slides[to].offsetTop - slides[0].offsetTop, behavior: motionOn() ? 'smooth' : 'instant' });
+  };
+  up.addEventListener('click', () => go(index - 1));
+  down.addEventListener('click', () => go(index + 1));
+  track.addEventListener('keydown', (event) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    go(index + step);
+  });
+  const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (entry.isIntersecting && entry.intersectionRatio >= 0.6) show(Number(entry.target.dataset.index));
+  }), { root: track, threshold: 0.6 });
+  slides.forEach((slide) => seen.observe(slide));
+  show(0);
+
+  return h('div', { class: 'reels' },
+    track,
+    slides.length > 1 ? h('div', { class: 'car-bar' }, up, position, down) : null);
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="%SITE_THEME%" />
+    <title>%SITE_NOT_FOUND% · %SITE_TITLE%</title>
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <script>
+      // GitHub Pages serves this file for unknown addresses. An address like /<site>/about
+      // is sent on to the page it means: /<site>/#about.
+      (function () {
+        var routes = %SITE_ROUTES%;
+        var base = '%BASE_URL%';
+        var rest = location.pathname.slice(base.length).replace(/\/+$/, '').toLowerCase();
+        if (location.pathname.indexOf(base) === 0 && routes.indexOf(rest) !== -1) location.replace(base + '#' + rest);
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles/not-found.css" />
+  </head>
+  <body>
+    <main>
+      <section class="nf">
+        <p class="nf-kicker">%SITE_STANDBY%</p>
+        <h1 class="nf-title">%SITE_NOT_FOUND%</h1>
+        <a class="nf-home" href="%BASE_URL%">%SITE_HOME%</a>
+      </section>
+    </main>
+  </body>
+</html>

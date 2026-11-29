@@ -1,0 +1,49 @@
+/* Work: SELECTED WORK. Mobile first: 1 column, 2 on tablets, 4 on wide screens. */
+.wk-head { display: grid; justify-items: center; gap: 1.25rem; padding-top: 8.5rem; padding-bottom: clamp(2.5rem, 5vw, 3.5rem); text-align: center; }
+.wk-heading { font-family: var(--f-head); font-weight: var(--head-weight); font-size: clamp(2.2rem, 10vw, 6.5rem); line-height: 1; letter-spacing: -.01em; text-transform: uppercase; }
+.wk-sub { max-width: 44ch; font: 500 clamp(.72rem, 2.2vw, .875rem)/1.8 var(--f-detail); letter-spacing: .16em; text-transform: uppercase; color: var(--color-text-muted); }
+
+/* ---------- Grid ---------- */
+.wk-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.75rem 1.5rem; }
+@media (min-width: 40rem) { .wk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 66rem) { .wk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.wk-item { min-width: 0; }
+
+/* ---------- Card ---------- */
+.wk-card { display: grid; gap: 1.1rem; height: 100%; align-content: start; color: inherit; text-decoration: none; }
+.wk-card:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 6px; }
+/* The black strip of film, with sprocket holes above and below its frames. */
+.wk-strip { position: relative; display: block; container-type: inline-size; overflow: hidden; padding: 1.55rem 0; border: 1px solid transparent; background: var(--color-secondary); box-shadow: 0 0 0 0 transparent; transition: border-color .5s ease, box-shadow .5s ease; }
+.wk-strip::before, .wk-strip::after { content: ""; position: absolute; left: 0; right: 0; height: .6rem; background: repeating-linear-gradient(90deg, transparent 0 .4rem, rgb(var(--rgb-cream) / 80%) .4rem .85rem, transparent .85rem 1.25rem); pointer-events: none; }
+.wk-strip::before { top: .48rem; }
+.wk-strip::after { bottom: .48rem; }
+.wk-frames { display: flex; align-items: center; gap: .55rem; width: max-content; padding-inline: .55rem; transition-property: transform; transition-timing-function: cubic-bezier(.35, 0, .3, 1); }
+/* Every frame is as tall as the others and exactly as wide as its own picture. */
+.wk-frame { display: block; flex: none; height: 84cqi; width: calc(84cqi * var(--r)); transition: transform .7s var(--e-out); }
+.wk-frame img { width: 100%; height: 100%; object-fit: contain; }
+@media (hover: hover) and (pointer: fine) {
+  .wk-card:hover .wk-strip { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary), 0 22px 36px -22px rgb(var(--rgb-shade) / 55%); }
+  .wk-frame:hover { transform: scale(1.045); }
+}
+.wk-card:focus-visible .wk-strip { border-color: var(--color-primary); }
+/* Touch: the strip is swiped by hand. */
+@media (hover: none), (pointer: coarse) {
+  .wk-strip { overflow: visible; }
+  .wk-frames { width: auto; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: .55rem; scrollbar-width: none; }
+  .wk-frames::-webkit-scrollbar { display: none; }
+  .wk-frame { scroll-snap-align: start; }
+}
+
+.wk-caption { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .4rem .75rem; }
+.wk-title { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.wk-logo { flex: none; width: 1.75rem; height: 1.75rem; object-fit: contain; }
+.wk-name { font-family: var(--f-head); font-weight: var(--head-weight); font-size: 1.3rem; line-height: 1.2; text-transform: uppercase; }
+.wk-year { font: 500 .75rem/1.4 var(--f-detail); letter-spacing: .12em; color: var(--color-text-muted); }
+
+.wk-body { padding-bottom: clamp(4rem, 8vw, 6rem); }
+.wk-intro { display: grid; justify-items: center; gap: 1rem; padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid rgb(var(--rgb-ink) / 12%); text-align: center; }
+.wk-intro p { max-width: 52ch; font-size: var(--fs-lead); line-height: 1.75; color: var(--color-text-muted); }
+
+/* The smallest phones: the long words of Syne stay inside the screen. */
+.wk-head { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 23rem) { .wk-heading { font-size: 1.75rem; } }

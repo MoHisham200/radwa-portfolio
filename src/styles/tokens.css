@@ -1,0 +1,89 @@
+/* The one place for colours, fonts and sizes. See docs/art-direction.md.
+   No pure white anywhere: the lightest colour is #FAFAFA. */
+@font-face { font-family: 'Syne'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/fonts/syne/syne-400-800.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/inter/inter-100-900.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url(/fonts/jetbrains-mono/jetbrains-mono-100-800.woff2) format('woff2'); }
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Theme ---------- */
+  --color-primary: #6B1C23; /* burgundy, the logo colour */
+  --color-secondary: #1A1A1A;
+  --color-background: #FAFAFA;
+  --color-surface: #F2F2F2;
+  --color-text: #1A1A1A;
+  --color-text-muted: #666666;
+  --color-accent: #2D4A3E; /* dark green, used sparingly */
+  --color-line: #D6D6D6; /* rules and quiet details */
+  --color-soft: #E4E4E4; /* soft accent on dark */
+
+  /* Names the components use, all taken from the theme above. */
+  --paper: var(--color-surface);
+  --cream: var(--color-background);
+  --ink: var(--color-text);
+  --muted: var(--color-text-muted);
+  --sand: var(--color-line);
+  --blush: var(--color-soft);
+  --burgundy: var(--color-primary);
+  --black: var(--color-secondary);
+  --green: var(--color-accent);
+  --lamp: var(--color-primary); /* lamps, markers and error lines */
+
+  /* The old television on the front page: dark wood with brushed metal. */
+  --cabinet-wood-light: #3a241c;
+  --cabinet-wood: #231511;
+  --cabinet-wood-dark: #120a08;
+  --cabinet-metal: #8d8a87;
+  --cabinet-metal-dark: #3b3938;
+  --rgb-primary: 107 28 35;
+
+  /* The same colours as channels, for see-through shades: rgb(var(--rgb-ink) / 40%). */
+  --rgb-shade: 0 0 0;
+  --rgb-ink: 26 26 26;
+  --rgb-paper: 242 242 242;
+  --rgb-cream: 250 250 250;
+  --rgb-blush: 228 228 228;
+  --rgb-lamp: 107 28 35;
+  --rgb-black: 26 26 26;
+  --rgb-tube: 10 5 4; /* picture tube */
+
+  /* ---------- Fonts (self-hosted in public/fonts) ---------- */
+  --f-head: 'Syne', 'Arial Black', sans-serif;
+  --f-body: 'Inter', Arial, sans-serif;
+  --f-detail: 'JetBrains Mono', Consolas, monospace;
+
+  /* Headline settings that belong to Syne (a wide face, so a little smaller). */
+  --head-weight: 800;
+  --head-lh: 1.04;
+  --head-track: -.01em;
+  --head-scale: .88;
+  --mast-scale: .8;
+
+  /* ---------- Type scale (fluid) ---------- */
+  --fs-mast: clamp(3.4rem, 12.4vw, 10.25rem);
+  --fs-h1: clamp(2rem, 4.4vw, 3.4rem);
+  --fs-h2: clamp(1.7rem, 3.3vw, 2.5rem);
+  --fs-h3: clamp(1.3rem, 2.1vw, 1.7rem);
+  --fs-lead: clamp(1.1rem, 1.35vw, 1.25rem);
+  --fs-body: clamp(1rem, 1.05vw, 1.0625rem);
+  --fs-label: .8125rem;
+
+  /* ---------- Space ---------- */
+  --space-section: clamp(3.25rem, 7vw, 6rem);
+  --space-block: clamp(1.5rem, 3.5vw, 2.75rem);
+  /* Side padding never drops below the notch / rounded-corner safe area. */
+  --gutter: max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-left), env(safe-area-inset-right));
+  --wrap: 72rem;
+
+  /* Every TV of one shape has exactly this width. */
+  --tv-tall: 16.5rem;
+  --tv-wide: 38rem;
+
+  --ease: cubic-bezier(.2, .75, .2, 1);
+}
+
+/* Syne is wide: on the smallest phones long words would not fit their column. */
+@media (max-width: 23.5rem) {
+  :root { --head-scale: .8; --fs-h3: 1.18rem; }
+}

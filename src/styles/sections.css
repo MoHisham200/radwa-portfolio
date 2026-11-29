@@ -1,0 +1,9 @@
+/* Large page sections. */
+@import './sections/project.css';
+@import './sections/contact.css';
+@import './sections/hero.css';
+@import './sections/home.css';
+@import './sections/work.css';
+@import './sections/about.css';
+@import './sections/footer.css';
+@import './sections/missing.css';

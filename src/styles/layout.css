@@ -1,0 +1,4 @@
+/* Page frame: footer, header and page transition. */
+@import './layout/chrome.css';
+@import './layout/header.css';
+@import './layout/transition.css';

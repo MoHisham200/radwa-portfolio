@@ -1,0 +1,12 @@
+/* Page transition: the letterbox. Hidden (and costing nothing) except while a page changes. */
+.transition { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; }
+.transition.busy { pointer-events: auto; }
+.wipe { position: absolute; inset: 0; visibility: hidden; }
+.wipe.on { visibility: visible; }
+
+/* Two black bars meet in the middle; a hairline of burgundy marks each inner edge. */
+.wipe-letterbox i { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--color-secondary); }
+.wipe-letterbox i:first-child { top: 0; transform: translateY(-101%); box-shadow: inset 0 -1px 0 rgb(var(--rgb-primary) / 90%); }
+.wipe-letterbox i:last-child { bottom: 0; transform: translateY(101%); box-shadow: inset 0 1px 0 rgb(var(--rgb-primary) / 90%); }
+
+.fx-grain { position: absolute; inset: -6%; opacity: 0; }

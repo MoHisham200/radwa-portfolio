@@ -1,0 +1,11 @@
+/* Moving strips (the Home ticker). Movement comes from ribbon.js (transform only). */
+.words-line { min-width: 0; position: relative; }
+.words-window { overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.words-track { display: flex; width: max-content; will-change: transform; }
+.words-set { display: flex; align-items: center; }
+
+/* Still version: every phrase once, wrapped and fully visible. */
+.words-still { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html:not(.motion) .words-still { position: static; width: auto; height: auto; clip-path: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 0; padding: .9rem var(--gutter); text-align: center; }
+html:not(.motion) .words-still li + li::before { content: "\25C6"; padding-inline: .8rem; font-size: .55em; color: var(--color-primary); vertical-align: middle; }
+html:not(.motion) .words-window { display: none; }

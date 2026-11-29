@@ -1,0 +1,50 @@
+// Work: SELECTED WORK, a grid of all the projects; each card is a black film strip
+// holding three whole frames of the project, with its name and year underneath.
+import { site } from '../../data/site.js';
+import { projects } from '../../data/projects.js';
+import { work as page } from '../../data/work.js';
+import { media } from '../../data/media.js';
+import { h } from '../dom.js';
+import { coverOf, picture } from '../parts.js';
+import { workMotion } from '../work-motion.js';
+
+// The cover first, then the next two upright or square designs, so every frame fits its strip.
+function shots(slug) {
+  const cover = coverOf(slug);
+  const rest = media.projects[slug].images.filter((image) => image !== cover && image.w <= image.h * 1.05);
+  return [cover, ...rest.slice(0, 2)];
+}
+
+// Also used by MORE STORIES on project pages; there the name is a smaller heading level.
+export function projectCard(p, level = 'h2') {
+  const strip = h('span', { class: 'wk-strip' },
+    h('span', { class: 'wk-frames' }, shots(p.slug).map((image) =>
+      // The frame takes the picture's own shape, so nothing is ever cropped.
+      h('span', { class: 'wk-frame', style: `--r:${image.w / image.h}` }, picture(image, '', { sizes: '(max-width: 40rem) 72vw, 18rem', draggable: 'false' })))));
+  const logo = page.logo[p.slug];
+  const link = h('a', { class: 'wk-card', href: `#${p.slug}` },
+    strip,
+    h('div', { class: 'wk-caption' },
+      h('div', { class: 'wk-title' },
+        logo && h('img', { class: 'wk-logo', src: `${import.meta.env.BASE_URL}${logo}`, alt: '' }),
+        h(level, { class: 'wk-name' }, p.name)),
+      p.period && h('span', { class: 'wk-year' }, String(p.period.year))));
+  return h('li', { class: 'wk-item' }, link);
+}
+
+export function work() {
+  const items = projects.map((p) => projectCard(p));
+  const grid = h('ul', { class: 'wk-grid' }, items);
+  return {
+    title: site.sections.archive,
+    nodes: [
+      h('header', { class: 'wrap wk-head' },
+        h('h1', { class: 'wk-heading' }, page.heading),
+        h('p', { class: 'wk-sub' }, site.work.title)),
+      h('div', { class: 'wrap wk-body' }, grid),
+      // Her introduction to the archive, word for word.
+      h('div', { class: 'wrap wk-intro' }, site.work.paragraphs.map((text) => h('p', {}, text))),
+    ],
+    mount: (view) => workMotion(view, { grid, items }),
+  };
+}

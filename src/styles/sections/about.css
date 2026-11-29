@@ -1,0 +1,83 @@
+/* About: one rhythm of sections, hairline rules, left-aligned type. Mobile first. */
+.ab-section { padding-block: clamp(4rem, 9vw, 7rem); }
+.ab-ruled { border-top: 1px solid rgb(var(--rgb-ink) / 12%); }
+.ab-kicker { margin-bottom: 1.25rem; font: 600 var(--fs-label)/1.5 var(--f-detail); letter-spacing: .22em; text-transform: uppercase; color: var(--color-primary); }
+.ab-kicker::before { content: ""; display: inline-block; width: 2.25rem; height: 1px; margin-right: .9rem; vertical-align: middle; background: currentColor; }
+.ab-title { font-family: var(--f-head); font-weight: var(--head-weight); font-size: clamp(1.6rem, 5vw, 3rem); line-height: 1.1; text-transform: uppercase; text-wrap: balance; }
+
+/* ---------- Hero ---------- */
+.ab-hero { padding-top: 8rem; padding-bottom: clamp(3rem, 7vw, 5rem); }
+.ab-hero-grid { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+.ab-hero-text { min-width: 0; }
+.ab-intro { font-family: var(--f-head); font-weight: 700; font-size: clamp(1.4rem, 3.6vw, 2.6rem); line-height: 1.35; }
+.ab-portrait { justify-self: center; width: min(100%, 21rem); padding: .8rem; background: var(--color-secondary); box-shadow: 0 32px 60px -28px rgb(var(--rgb-shade) / 60%); }
+.ab-portrait-picture { position: relative; }
+.ab-portrait-picture img { width: 100%; height: auto; filter: grayscale(1) contrast(1.06) brightness(.95); }
+.ab-tint { position: absolute; inset: 0; background: linear-gradient(to top, rgb(var(--rgb-primary) / 72%), transparent 55%); mix-blend-mode: multiply; pointer-events: none; }
+.ab-portrait figcaption { padding-top: .75rem; font: 500 .6875rem/1.4 var(--f-detail); letter-spacing: .16em; text-transform: uppercase; color: rgb(var(--rgb-cream) / 72%); }
+@media (min-width: 56rem) { .ab-hero-grid { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); } }
+
+/* ---------- Work experience: a thin line with burgundy marks, set like credits ---------- */
+.ab-timeline { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.ab-timeline::before, .ab-line { content: ""; position: absolute; left: .3rem; top: .5rem; bottom: .5rem; width: 1px; }
+.ab-timeline::before { background: rgb(var(--rgb-ink) / 16%); }
+.ab-line { background: var(--color-primary); transform-origin: 50% 0; }
+.ab-timeline ol { margin: 0; padding: 0; list-style: none; }
+.ab-job { position: relative; display: grid; gap: .6rem; padding: 0 0 3rem 2.25rem; }
+.ab-job:last-child { padding-bottom: 0; }
+/* The mark: a small frame of film on the line. */
+.ab-job::before { content: ""; position: absolute; left: 0; top: .35rem; width: .65rem; height: .85rem; border: 2px solid var(--color-background); border-radius: 1px; background: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); }
+.ab-period { font: 500 .75rem/1.6 var(--f-detail); letter-spacing: .16em; text-transform: uppercase; color: var(--color-primary); }
+.ab-company { font-family: var(--f-head); font-weight: var(--head-weight); font-size: clamp(1.35rem, 3vw, 1.9rem); line-height: 1.2; }
+.ab-role { margin-top: .35rem; font: 500 .8125rem/1.6 var(--f-detail); letter-spacing: .08em; text-transform: uppercase; }
+.ab-text { max-width: 58ch; margin-top: .85rem; line-height: 1.75; color: var(--color-text-muted); }
+@media (min-width: 56rem) { .ab-job { grid-template-columns: 12rem minmax(0, 1fr); gap: 2rem; padding-left: 2.75rem; } .ab-period { padding-top: .35rem; } }
+
+/* ---------- Two columns: title, then content ---------- */
+.ab-columns { display: grid; gap: 2rem; align-items: start; }
+@media (min-width: 56rem) { .ab-columns { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4rem; } }
+.ab-degree { display: grid; gap: .6rem; }
+.ab-degree h3 { font-family: var(--f-head); font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.55rem); line-height: 1.35; }
+.ab-degree p { color: var(--color-text-muted); }
+.ab-degree .ab-period { color: var(--color-primary); }
+.ab-skills { display: flex; flex-wrap: wrap; gap: .65rem; margin: 0; padding: 0; list-style: none; }
+.ab-skills li { padding: .7rem 1rem; border: 1px solid rgb(var(--rgb-ink) / 20%); border-radius: 2px; background: var(--color-surface); font: 500 .875rem/1.35 var(--f-body); }
+
+/* ---------- Black sections ---------- */
+.ab-dark { background: var(--color-secondary); color: var(--color-background); }
+.ab-dark :focus-visible { outline-color: var(--color-background); }
+.ab-gallery { display: grid; gap: 1.5rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); align-items: center; }
+.ab-still { justify-self: center; width: 100%; padding: .55rem; border: 1px solid rgb(var(--rgb-cream) / 28%); }
+.ab-still img { width: 100%; height: auto; }
+/* The on-set picture is 1280px wide: shown no wider than 640 so it stays sharp. */
+.ab-still-wide { max-width: 41.25rem; }
+.ab-still-tall { max-width: 23rem; }
+@media (min-width: 56rem) {
+  /* Uneven on purpose: a wide still set high, a tall one set lower. */
+  .ab-gallery { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .ab-still-tall { margin-top: 7rem; }
+}
+
+/* ---------- Teaching report and the letter ---------- */
+.ab-prose { display: grid; gap: 1.25rem; line-height: 1.8; color: var(--color-text-muted); }
+.ab-lead { font-size: var(--fs-lead); color: var(--color-text); }
+.ab-letter { max-width: 52rem; }
+.ab-letter figure { padding-left: clamp(1.25rem, 4vw, 2.5rem); border-left: 2px solid var(--color-primary); }
+.ab-letter blockquote p { font-size: var(--fs-lead); line-height: 1.85; }
+.ab-letter figcaption { margin-top: 1.5rem; font: 500 .75rem/1.6 var(--f-detail); letter-spacing: .16em; text-transform: uppercase; color: var(--color-primary); }
+
+/* ---------- Closing ---------- */
+.ab-closing .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.ab-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; min-width: 13rem; padding: .8rem 1.75rem; border: 1px solid var(--color-background); border-radius: 2px; font: 600 var(--fs-label)/1.4 var(--f-detail); letter-spacing: .18em; text-transform: uppercase; text-decoration: none; transition: background-color var(--t-hover) ease, border-color var(--t-hover) ease, color var(--t-hover) ease; }
+.ab-btn-solid { border-color: var(--color-primary); background: var(--color-primary); }
+@media (hover: hover) {
+  .ab-btn:hover { background: var(--color-background); color: var(--color-secondary); }
+  .ab-btn-solid:hover { border-color: var(--color-background); }
+}
+.ab-closing + * { border-top: 1px solid rgb(var(--rgb-cream) / 12%); }
+@media (max-width: 23rem) { .ab-btn { width: 100%; } }
+
+/* The smallest phones: the long words of Syne stay inside the screen. */
+.ab-columns > * { min-width: 0; }
+@media (max-width: 55.99rem) { .ab-columns { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 23rem) { .ab-title { font-size: 1.3rem; } }

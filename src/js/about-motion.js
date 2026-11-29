@@ -1,0 +1,33 @@
+// About page motion with GSAP ScrollTrigger: blocks rise in, headlines arrive word by word,
+// the portrait floats a little, and the timeline's line draws itself as the page moves.
+import { gsap, ScrollTrigger } from './smooth.js';
+import { motionAllowed } from './scroll.js';
+
+export function aboutMotion(view, { portrait, line }) {
+  if (!motionAllowed()) return () => {};
+  const context = gsap.context(() => {
+    view.querySelectorAll('[data-fade]').forEach((el) => gsap.from(el, { opacity: 0, y: 34, duration: 1.15, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
+
+    view.querySelectorAll('[data-split-words]').forEach((el) => gsap.from(el.querySelectorAll('.split-word'), { yPercent: 105, opacity: 0, duration: 1.05, ease: 'power3.out',
+      stagger: { amount: Math.min(1.4, el.querySelectorAll('.split-word').length * 0.07) },
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
+
+    gsap.to(portrait, { y: -36, ease: 'none', scrollTrigger: { trigger: portrait, start: 'top 20%', end: 'bottom top', scrub: true } });
+
+    gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: 'none',
+      scrollTrigger: { trigger: line, start: 'top 75%', end: 'bottom 65%', scrub: 0.6 } });
+  }, view);
+
+  const refresh = () => ScrollTrigger.refresh();
+  const late = setTimeout(refresh, 1600);
+  document.fonts?.ready.then(refresh);
+  const off = () => { if (!motionAllowed()) cleanup(); };
+  window.addEventListener('motionchange', off);
+  function cleanup() {
+    clearTimeout(late);
+    window.removeEventListener('motionchange', off);
+    context.revert();
+  }
+  return cleanup;
+}

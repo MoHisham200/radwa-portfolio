@@ -1,0 +1,43 @@
+/* Header: two quiet pills. Light surface, hairline edge, very soft shadow. */
+.site-header { position: fixed; inset: 0 0 auto; top: max(1rem, env(safe-area-inset-top)); z-index: 40; padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right)); pointer-events: none; }
+.header-bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .75rem; width: 100%; max-width: var(--wrap); margin-inline: auto; }
+.pill { pointer-events: auto; display: flex; align-items: center; height: 3.5rem; border: 1px solid rgb(var(--rgb-ink) / 14%); border-radius: 999px; background: var(--color-background); color: var(--color-text); box-shadow: 0 2px 12px rgb(var(--rgb-shade) / 8%); }
+.pill :focus-visible, .nav-list :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* ---------- Logo ---------- */
+.brand { padding-inline: 1.25rem; flex: none; text-decoration: none; }
+.brand img { display: block; width: 6.25rem; height: auto; transition: opacity var(--t-hover) ease; }
+@media (hover: hover) { .brand:hover img { opacity: .72; } }
+
+/* ---------- Links ---------- */
+.nav-pill { padding-inline: .35rem; }
+.nav-list { position: relative; display: flex; align-items: center; gap: .15rem; }
+.nav-list a { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; height: 2.75rem; padding-inline: 1.15rem; border-radius: 999px; font: 500 .9375rem/1 var(--f-body); letter-spacing: .01em; text-decoration: none; transition: color var(--t-hover) ease; }
+/* Hover: a colour change and a hairline, nothing that moves. */
+.nav-list a::after { content: ""; position: absolute; left: 1.15rem; right: 1.15rem; bottom: .65rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--t-hover) var(--e-out); }
+@media (hover: hover) { .nav-list a:not([aria-current]):hover { color: var(--color-primary); } .nav-list a:not([aria-current]):hover::after { transform: scaleX(1); } }
+.nav-list a:not([aria-current]):focus-visible::after { transform: scaleX(1); }
+.nav-list a[aria-current="page"] { color: var(--color-background); }
+/* The marker is a calm burgundy pill that glides between tabs. */
+.nav-list .nav-ink { position: absolute; z-index: 0; left: 0; top: 0; width: 0; height: 2.75rem; border-radius: 999px; background: var(--color-primary); transform-origin: left center; opacity: 0; pointer-events: none; }
+.nav-list .nav-ink.shown { opacity: 1; }
+
+.menu-btn { display: none; align-items: center; justify-content: center; gap: .6rem; min-width: 2.75rem; height: 2.75rem; padding-inline: 1rem; border: 0; border-radius: 999px; background: transparent; color: var(--color-text); font: 500 .9375rem/1 var(--f-body); }
+.menu-icon { display: grid; gap: 6px; width: 1.1rem; }
+.menu-icon i { height: 1.5px; background: currentColor; transition: transform var(--t-hover) var(--e-out); }
+.menu-btn[aria-expanded="true"] .menu-icon i:first-child { transform: translateY(3.75px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] .menu-icon i:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+/* ---------- Phones and small tablets: a plain menu under the pills ---------- */
+@media (max-width: 48rem) {
+  .menu-btn { display: flex; }
+  .nav-list { position: absolute; top: calc(100% + .6rem); left: 0; right: 0; display: grid; align-items: stretch; gap: 0; max-height: calc(100vh - 6.5rem); max-height: calc(100dvh - 6.5rem); overflow-y: auto; padding: .5rem 1.25rem; border: 1px solid rgb(var(--rgb-ink) / 14%); border-radius: 1.25rem; background: var(--color-background); color: var(--color-text); box-shadow: 0 12px 32px rgb(var(--rgb-shade) / 14%); pointer-events: auto; visibility: hidden; opacity: 0; transform: translateY(-.5rem); transition: opacity var(--t-hover) ease, transform var(--t-hover) var(--e-out), visibility 0s var(--t-hover); }
+  .nav-list.open { visibility: visible; opacity: 1; transform: none; transition: opacity var(--t-hover) ease, transform var(--t-hover) var(--e-out), visibility 0s; }
+  .nav-list .nav-ink { display: none; }
+  .nav-list li + li + li { border-top: 1px solid rgb(var(--rgb-ink) / 10%); }
+  .nav-list a { justify-content: flex-start; height: 3.5rem; padding-inline: .25rem; border-radius: 0; font-size: 1.0625rem; }
+  .nav-list a::after { display: none; }
+  .nav-list a[aria-current="page"] { color: var(--color-primary); font-weight: 600; }
+  .nav-list a[aria-current="page"]::before { content: ""; width: 3px; height: 1.25rem; margin-right: .75rem; border-radius: 2px; background: var(--color-primary); }
+}
+@media (max-width: 22.5rem) { .brand { padding-inline: 1rem; } .brand img { width: 5.25rem; } .menu-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .menu-btn { padding-inline: 0; } }

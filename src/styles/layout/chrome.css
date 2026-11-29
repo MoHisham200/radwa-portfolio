@@ -1,0 +1,10 @@
+/* Site chrome: view and touch sizes. */
+main:focus { outline: none; }
+/* clip (not hidden) keeps sticky positioning working. */
+.view { min-height: 100vh; overflow-x: clip; }
+
+
+/* ---------- Touch: every control at least 44 by 44 ---------- */
+.post-project a, .tv-external, .brand { min-height: 2.75rem; }
+.post-project a { display: inline-flex; align-items: center; min-width: 2.75rem; }
+.tv-btn { min-height: 2.75rem; min-width: 4.4rem; }
