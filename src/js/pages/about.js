@@ -17,7 +17,7 @@ const heading = (text) => split('h2', 'ab-title', text);
 function hero() {
   const frame = h('figure', { class: 'ab-portrait' },
     h('div', { class: 'ab-portrait-picture' },
-      picture(media.brand[photos.profile], `${site.ui.portraitOf} ${fullName}`, { loading: 'eager', sizes: '(max-width: 56rem) 70vw, 22rem' }),
+      picture(media.brand[photos.profile], `${site.ui.portraitOf} ${fullName}`, { loading: 'eager', fetchpriority: 'high', sizes: '(max-width: 56rem) 70vw, 22rem' }),
       h('i', { class: 'ab-tint', 'aria-hidden': 'true' })),
     h('figcaption', {}, `${site.broadcast.photo} · ${fullName}`));
   const element = h('section', { class: 'ab-hero' },

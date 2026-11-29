@@ -81,3 +81,5 @@
 .ab-columns > * { min-width: 0; }
 @media (max-width: 55.99rem) { .ab-columns { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 23rem) { .ab-title { font-size: 1.3rem; } }
+/* Beside its text, a long word stays inside its own column. */
+@media (min-width: 56rem) { .ab-columns .ab-title { font-size: clamp(1.4rem, 2.5vw, 2.1rem); } }

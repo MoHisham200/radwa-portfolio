@@ -7,7 +7,7 @@ import { motionAllowed } from './scroll.js';
 import { time, ease } from './motion-tokens.js';
 
 // 'small' for the header and round avatars, 'full' for the intro and the footer.
-const logoFiles = { small: ['radwa-logo-small', 320, 110], full: ['radwa-logo', 887, 304] };
+const logoFiles = { small: ['radwa-logo-small', 320, 110], full: ['radwa-logo', 640, 219] };
 export const logo = (size = 'small', attrs = {}) => {
   const [name, width, height] = logoFiles[size];
   return h('img', { src: `${import.meta.env.BASE_URL}img/logo/${name}.webp`, width, height, alt: '', ...attrs });

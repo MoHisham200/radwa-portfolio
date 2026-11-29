@@ -4,6 +4,7 @@
 # The small Arabic line under the word is removed (the site is English only).
 # Reads the newest .jpeg in content/brand that is not a portrait (never modified).
 # Writes public/img/logo/radwa-logo.png (intro, footer) and radwa-logo-small.png (header, avatars).
+# The site loads WebP copies (lossy with transparency): the full one scaled to 640x219.
 # Run from the project root:  .\tools\make-logo.ps1
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing

@@ -16,11 +16,11 @@ function shots(slug) {
 }
 
 // Also used by MORE STORIES on project pages; there the name is a smaller heading level.
-export function projectCard(p, level = 'h2') {
+export function projectCard(p, level = 'h2', first = false) {
   const strip = h('span', { class: 'wk-strip' },
-    h('span', { class: 'wk-frames' }, shots(p.slug).map((image) =>
+    h('span', { class: 'wk-frames' }, shots(p.slug).map((image, n) =>
       // The frame takes the picture's own shape, so nothing is ever cropped.
-      h('span', { class: 'wk-frame', style: `--r:${image.w / image.h}` }, picture(image, '', { sizes: '(max-width: 40rem) 72vw, 18rem', draggable: 'false' })))));
+      h('span', { class: 'wk-frame', style: `--r:${image.w / image.h}` }, picture(image, '', { sizes: '(max-width: 40rem) 72vw, 18rem', draggable: 'false', ...(first && n === 0 ? { loading: 'eager', fetchpriority: 'high' } : {}) })))));
   const logo = page.logo[p.slug];
   const link = h('a', { class: 'wk-card', href: `#${p.slug}` },
     strip,
@@ -33,7 +33,7 @@ export function projectCard(p, level = 'h2') {
 }
 
 export function work() {
-  const items = projects.map((p) => projectCard(p));
+  const items = projects.map((p, i) => projectCard(p, 'h2', i === 0));
   const grid = h('ul', { class: 'wk-grid' }, items);
   return {
     title: site.sections.archive,
