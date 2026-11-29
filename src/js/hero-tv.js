@@ -18,7 +18,7 @@ export function heroTv() {
   const grain = h('i', { class: 'htv-grain', 'aria-hidden': 'true' });
   grain.style.backgroundImage = `url(${grainTile()})`;
 
-  // The sentence sits under the screen, never over the picture.
+  // Her sentence sits outside the television, so the set stays short and the picture clear.
   const set = h('div', { class: 'htv-set' },
     h('div', { class: 'htv-bezel' },
       h('div', { class: 'htv-screen' },
@@ -28,9 +28,10 @@ export function heroTv() {
         h('i', { class: 'htv-lines', 'aria-hidden': 'true' }),
         h('i', { class: 'htv-glass', 'aria-hidden': 'true' }),
         ['htv-shutter htv-shutter-top', 'htv-shutter htv-shutter-bottom', 'htv-beam'].map((cls) => h('i', { class: cls, 'aria-hidden': 'true' })))),
-    h('div', { class: 'htv-caption' }, quotes),
-    h('div', { class: 'htv-controls', 'aria-hidden': 'true' }, h('i', { class: 'htv-knob' }), h('i', { class: 'htv-speaker' }), h('i', { class: 'htv-knob' })));
-  const element = h('div', { class: 'hero-tv', 'data-enter': 'rise', style: '--d:2' }, set, h('div', { class: 'htv-feet', 'aria-hidden': 'true' }, h('i'), h('i')));
+    h('div', { class: 'htv-controls', 'aria-hidden': 'true' }, h('i', { class: 'htv-knob' }), h('i', { class: 'htv-speaker' }), h('i', { class: 'htv-knob' }), h('i', { class: 'htv-lamp' })));
+  const element = h('div', { class: 'hero-tv', 'data-enter': 'rise', style: '--d:2' }, set,
+    h('div', { class: 'htv-feet', 'aria-hidden': 'true' }, h('i'), h('i')),
+    h('div', { class: 'htv-caption' }, quotes));
 
   let index = 0;
   let timer;

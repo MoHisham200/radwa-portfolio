@@ -45,11 +45,12 @@
 /* Curved glass: dark edges and one soft reflection. */
 .htv-glass { inset: 0; border-radius: inherit; background: linear-gradient(152deg, rgb(var(--rgb-cream) / 9%), transparent 34%), radial-gradient(ellipse at center, transparent 62%, rgb(var(--rgb-shade) / 55%) 100%); box-shadow: inset 0 0 18px rgb(var(--rgb-shade) / 70%); }
 
-/* Her sentence on a metal plate under the screen; all three share one cell, so nothing jumps. */
-.htv-caption { display: grid; align-items: center; min-height: 5.2rem; margin-top: .8rem; padding: .6rem .75rem; border-block: 1px solid rgb(var(--rgb-cream) / 18%); text-align: center; }
-.htv-line { grid-area: 1 / 1; font: 400 .8125rem/1.55 var(--f-body); color: var(--color-background); opacity: 0; transition: opacity var(--t-hero-fade) ease-in-out; }
+/* Her sentence, set under the television like a subtitle card; all three share one cell, so nothing jumps. */
+.htv-caption { display: grid; align-items: start; width: min(100%, calc(var(--screen) + 7rem)); min-height: 5.2rem; margin-top: 1.1rem; text-align: center; }
+.htv-caption::before { content: ""; grid-area: 1 / 1; justify-self: center; width: 2.5rem; height: 1px; background: var(--color-primary); }
+.htv-line { grid-area: 1 / 1; padding-top: .85rem; font: 300 .9375rem/1.65 var(--f-body); color: var(--color-text); opacity: 0; transition: opacity var(--t-hero-fade) ease-in-out; }
 .htv-line.on { opacity: 1; }
-
+.htv-lamp { display: none; }
 .htv-controls { display: flex; align-items: center; gap: .9rem; padding: .8rem .25rem 0; }
 .htv-knob { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: linear-gradient(90deg, transparent 0 46%, var(--cabinet-wood-dark) 46% 54%, transparent 54%) top / 100% 50% no-repeat, radial-gradient(circle at 35% 30%, var(--cabinet-metal), var(--cabinet-metal-dark) 72%); box-shadow: 0 2px 4px rgb(var(--rgb-shade) / 60%); }
 .htv-speaker { flex: 1; height: 1.1rem; background: repeating-linear-gradient(rgb(var(--rgb-shade) / 75%) 0 2px, rgb(var(--rgb-cream) / 10%) 2px 3px, transparent 3px 5px); }
@@ -79,6 +80,15 @@
   .hero-copy { justify-items: start; text-align: left; }
   .hero-actions { justify-content: flex-start; }
   /* Limited by the window height, so the whole set stays on the first screen. */
-  .hero-tv { --screen: clamp(12.5rem, calc((100svh - 20.5rem) * .5625), 21rem); }
+  /* The whole television stays within three quarters of the window's height. */
+  .hero-tv { --screen: clamp(13rem, calc((75svh - 3.5rem) * .5625), 23rem); }
+  /* A wider cabinet: the tube on the left, the controls in their own panel on the right. */
+  .htv-set { display: grid; grid-template-columns: calc(var(--screen) + 10px) 4.25rem; gap: 1rem; align-items: stretch; width: auto; padding: 1rem; }
+  .htv-controls { flex-direction: column; padding: .5rem 0 .25rem; border-left: 1px solid rgb(var(--rgb-cream) / 14%); padding-left: 1rem; gap: 1.1rem; }
+  .htv-knob { width: 2.75rem; height: 2.75rem; }
+  .htv-knob + .htv-speaker + .htv-knob { order: -1; }
+  .htv-speaker { width: 100%; }
+  .htv-lamp { display: block; flex: none; width: .45rem; height: .45rem; border-radius: 50%; background: var(--color-primary); box-shadow: 0 0 8px 2px rgb(var(--rgb-primary) / 80%); }
+  .htv-feet { width: calc(var(--screen) + 6.5rem); }
 }
 @media (max-width: 23rem) { .hero-kickers { letter-spacing: .1em; } .hero-actions { width: 100%; } .hero-cta { flex: 1 1 100%; } }
