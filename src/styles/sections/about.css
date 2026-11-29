@@ -5,17 +5,18 @@
 .ab-kicker::before { content: ""; display: inline-block; width: 2.25rem; height: 1px; margin-right: .9rem; vertical-align: middle; background: currentColor; }
 .ab-title { font-family: var(--f-head); font-weight: var(--head-weight); font-size: clamp(1.6rem, 5vw, 3rem); line-height: 1.1; text-transform: uppercase; text-wrap: balance; }
 
-/* ---------- Hero ---------- */
-.ab-hero { padding-top: 8rem; padding-bottom: clamp(3rem, 7vw, 5rem); }
-.ab-hero-grid { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
-.ab-hero-text { min-width: 0; }
-.ab-intro { font-family: var(--f-head); font-weight: 420; font-size: clamp(1.4rem, 3.6vw, 2.6rem); line-height: 1.35; }
-.ab-portrait { justify-self: center; width: min(100%, 21rem); padding: .8rem; background: var(--color-secondary); box-shadow: 0 32px 60px -28px rgb(var(--rgb-shade) / 60%); }
-.ab-portrait-picture { position: relative; }
-.ab-portrait-picture img { width: 100%; height: auto; filter: grayscale(1) contrast(1.06) brightness(.95); }
-.ab-tint { position: absolute; inset: 0; background: linear-gradient(to top, rgb(var(--rgb-primary) / 72%), transparent 55%); mix-blend-mode: multiply; pointer-events: none; }
-.ab-portrait figcaption { padding-top: .75rem; font: 500 .6875rem/1.4 var(--f-detail); letter-spacing: .16em; text-transform: uppercase; color: rgb(var(--rgb-cream) / 72%); }
-@media (min-width: 56rem) { .ab-hero-grid { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); } }
+/* ---------- Opening titles, then the framed portraits beside her words ---------- */
+.ab-hero { padding-top: 8rem; padding-bottom: clamp(3.5rem, 8vw, 6rem); }
+.ab-opening { container-type: inline-size; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); text-align: center; }
+.ab-name { font-family: var(--f-head); font-weight: 200; font-size: clamp(2.1rem, 11cqi, 8rem); line-height: 1.08; letter-spacing: .02em; text-transform: uppercase; }
+.ab-roles { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 0; margin: 1.5rem 0 0; padding: 1rem 0; border-block: 1px solid rgb(var(--rgb-ink) / 16%); list-style: none; font: 500 .75rem/1.6 var(--f-detail); letter-spacing: .24em; text-transform: uppercase; color: var(--color-text-muted); }
+.ab-roles li { padding-inline: 1.25rem; }
+.ab-roles li + li { border-left: 1px solid var(--color-primary); }
+@media (max-width: 40rem) { .ab-roles li { width: 100%; } .ab-roles li + li { border-left: 0; } }
+.ab-hero-grid { display: grid; gap: clamp(3rem, 6vw, 5rem); align-items: center; }
+.ab-hero-text { min-width: 0; padding-left: clamp(1.25rem, 3vw, 2.5rem); border-left: 1px solid var(--color-primary); }
+.ab-intro { font-family: var(--f-head); font-weight: 300; font-size: clamp(1.35rem, 3.2vw, 2.35rem); line-height: 1.45; }
+@media (min-width: 56rem) { .ab-hero-grid { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); } }
 
 /* ---------- Work experience: a thin line with burgundy marks, set like credits ---------- */
 .ab-timeline { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); }
@@ -31,40 +32,64 @@
 .ab-company { font-family: var(--f-head); font-weight: var(--head-weight); font-size: clamp(1.35rem, 3vw, 1.9rem); line-height: 1.2; }
 .ab-role { margin-top: .35rem; font: 500 .8125rem/1.6 var(--f-detail); letter-spacing: .08em; text-transform: uppercase; }
 .ab-text { max-width: 58ch; margin-top: .85rem; line-height: 1.75; color: var(--color-text-muted); }
+.ab-job::before { background: var(--color-background); transition: background-color .5s ease, transform .5s var(--e-out); }
+.ab-job.lit::before, html:not(.motion) .ab-job::before { background: var(--color-primary); transform: scale(1.25); }
+.ab-job-body { padding-bottom: .25rem; border-bottom: 1px solid rgb(var(--rgb-ink) / 10%); transition: border-color .5s ease; }
+.ab-job.lit .ab-job-body { border-color: rgb(var(--rgb-primary) / 55%); }
+.ab-company { letter-spacing: .08em; }
 @media (min-width: 56rem) { .ab-job { grid-template-columns: 12rem minmax(0, 1fr); gap: 2rem; padding-left: 2.75rem; } .ab-period { padding-top: .35rem; } }
 
 /* ---------- Two columns: title, then content ---------- */
 .ab-columns { display: grid; gap: 2rem; align-items: start; }
 @media (min-width: 56rem) { .ab-columns { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4rem; } }
 .ab-degree { display: grid; gap: .6rem; }
-.ab-degree h3 { font-family: var(--f-head); font-weight: 420; font-size: clamp(1.15rem, 2.4vw, 1.55rem); line-height: 1.35; }
+.ab-degree h3 { font-family: var(--f-head); font-weight: 300; font-size: clamp(1.15rem, 2.4vw, 1.55rem); line-height: 1.35; }
 .ab-degree p { color: var(--color-text-muted); }
 .ab-degree .ab-period { color: var(--color-primary); }
 .ab-skills { display: flex; flex-wrap: wrap; gap: .65rem; margin: 0; padding: 0; list-style: none; }
-.ab-skills li { padding: .7rem 1rem; border: 1px solid rgb(var(--rgb-ink) / 20%); border-radius: 2px; background: var(--color-surface); font: 500 .875rem/1.35 var(--f-body); }
+.ab-skills li { padding: .75rem 1.1rem; border: 1px solid rgb(var(--rgb-ink) / 22%); border-radius: 2px; font: 350 .9375rem/1.35 var(--f-body); background: linear-gradient(var(--color-primary), var(--color-primary)) left / 0% 100% no-repeat; transition: background-size .55s var(--e-out), color .35s ease, border-color .35s ease; }
+@media (hover: hover) { .ab-skills li:hover { background-size: 100% 100%; border-color: var(--color-primary); color: var(--color-background); } }
+.ab-skills-section { padding-bottom: 0; }
+.ab-skills-band { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.ab-figures .home-numbers { margin-top: 0; padding-top: 0; }
+.ab-figures .home-numbers::before { display: none; }
 
 /* ---------- Black sections ---------- */
 .ab-dark { background: var(--color-secondary); color: var(--color-background); }
 .ab-dark :focus-visible { outline-color: var(--color-background); }
-.ab-gallery { display: grid; gap: 1.5rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); align-items: center; }
-.ab-still { justify-self: center; width: 100%; padding: .55rem; border: 1px solid rgb(var(--rgb-cream) / 28%); }
-.ab-still img { width: 100%; height: auto; }
-/* The on-set picture is 1280px wide: shown no wider than 640 so it stays sharp. */
-.ab-still-wide { max-width: 41.25rem; }
-.ab-still-tall { max-width: 23rem; }
-@media (min-width: 56rem) {
-  /* Uneven on purpose: a wide still set high, a tall one set lower. */
-  .ab-gallery { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
-  .ab-still-tall { margin-top: 7rem; }
+/* ---------- Behind the scenes: a contact sheet of film frames ---------- */
+/* flex-grow is each picture's shape, so every picture comes out the same height. */
+.ab-sheet { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin: clamp(2.5rem, 5vw, 3.5rem) auto 0; }
+.ab-frame { position: relative; width: 100%; margin: 0; padding: 1.9rem .75rem .75rem; background: rgb(var(--rgb-cream) / 6%); border: 1px solid rgb(var(--rgb-cream) / 18%); }
+.ab-frame::before { content: ""; position: absolute; left: .75rem; right: .75rem; top: .65rem; height: .6rem; background: repeating-linear-gradient(90deg, rgb(var(--rgb-cream) / 62%) 0 .5rem, transparent .5rem 1.15rem); }
+.ab-frame figcaption { display: flex; justify-content: space-between; padding-top: .75rem; font: 500 .6875rem/1.4 var(--f-detail); letter-spacing: .26em; text-transform: uppercase; color: rgb(var(--rgb-cream) / 72%); }
+.ab-frame figcaption::after { content: "▸"; color: var(--color-primary); }
+.ab-cell { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.ab-cell img { display: block; width: 100%; height: auto; }
+@media (max-width: 47.99rem) { .ab-frame { max-width: 41.25rem; } .ab-frame + .ab-frame { max-width: 23rem; } }
+@media (min-width: 48rem) {
+  /* 57rem keeps the wide still at about its sharpest size (640px). */
+  .ab-sheet { flex-direction: row; align-items: stretch; max-width: 57rem; }
+  .ab-frame { flex: var(--r) 1 calc(1.5rem + 2px); width: auto; min-width: 0; }
 }
 
-/* ---------- Teaching report and the letter ---------- */
-.ab-prose { display: grid; gap: 1.25rem; line-height: 1.8; color: var(--color-text-muted); }
-.ab-lead { font-size: var(--fs-lead); color: var(--color-text); }
-.ab-letter { max-width: 52rem; }
-.ab-letter figure { padding-left: clamp(1.25rem, 4vw, 2.5rem); border-left: 2px solid var(--color-primary); }
-.ab-letter blockquote p { font-size: var(--fs-lead); line-height: 1.85; }
-.ab-letter figcaption { margin-top: 1.5rem; font: 500 .75rem/1.6 var(--f-detail); letter-spacing: .16em; text-transform: uppercase; color: var(--color-primary); }
+/* ---------- Field notes: the teaching report, then the message in large light type ---------- */
+.fn { border-top: 1px solid rgb(var(--rgb-ink) / 12%); }
+.fn-intro { max-width: 46rem; margin-inline: auto; text-align: center; }
+.fn-intro .ab-title { font-weight: 250; }
+.fn-intro p:not(.ab-kicker):not(.fx-slate) { margin-top: 1.25rem; line-height: 1.85; color: var(--color-text-muted); }
+.fn-intro .fn-lead { margin-top: 2rem; font-size: var(--fs-lead); color: var(--color-text); }
+.fn-quotes { max-width: 58rem; margin: clamp(3.5rem, 7vw, 5.5rem) auto 0; padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid rgb(var(--rgb-ink) / 18%); }
+.fn-stage { display: grid; }
+.fn-quote { grid-area: 1 / 1; margin: 0; text-align: center; opacity: 0; visibility: hidden; transition: opacity 1.1s ease, visibility 1.1s; }
+.fn-quote.on { opacity: 1; visibility: visible; }
+.fn-mark { display: block; height: 3.5rem; font-family: var(--f-head); font-weight: 300; font-size: 7rem; line-height: 1; color: var(--color-primary); }
+.fn-quote blockquote { margin: 0; }
+.fn-quote blockquote p { font-family: var(--f-head); font-weight: 300; font-size: clamp(1.15rem, 2.5vw, 1.75rem); line-height: 1.7; }
+.fn-quote figcaption { margin-top: 2rem; font: 500 .75rem/1.6 var(--f-detail); letter-spacing: .24em; text-transform: uppercase; color: var(--color-primary); }
+.fn-dots { display: flex; justify-content: center; margin-top: 1.5rem; }
+.fn-dot { width: 2.75rem; height: 2.75rem; border: 0; background: linear-gradient(currentColor, currentColor) center / 1.5rem 2px no-repeat; color: var(--color-line); }
+.fn-dot[aria-current="true"] { color: var(--color-primary); }
 
 /* ---------- Closing ---------- */
 .ab-closing .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
@@ -77,7 +102,7 @@
 .ab-closing + * { border-top: 1px solid rgb(var(--rgb-cream) / 12%); }
 @media (max-width: 23rem) { .ab-btn { width: 100%; } }
 
-/* The smallest phones: the long words of Syne stay inside the screen. */
+/* The smallest phones: long words stay inside the screen. */
 .ab-columns > * { min-width: 0; }
 @media (max-width: 55.99rem) { .ab-columns { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 23rem) { .ab-title { font-size: 1.3rem; } }

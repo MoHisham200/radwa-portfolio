@@ -2,8 +2,10 @@
 // the portrait floats a little, and the timeline's line draws itself as the page moves.
 import { gsap, ScrollTrigger } from './smooth.js';
 import { motionAllowed } from './scroll.js';
+import { statCounters } from './numbers.js';
+import { site } from '../data/site.js';
 
-export function aboutMotion(view, { portrait, line }) {
+export function aboutMotion(view, { frame, counter, line }) {
   if (!motionAllowed()) return () => {};
   const context = gsap.context(() => {
     view.querySelectorAll('[data-fade]').forEach((el) => gsap.from(el, { opacity: 0, y: 34, duration: 1.15, ease: 'power2.out',
@@ -13,7 +15,13 @@ export function aboutMotion(view, { portrait, line }) {
       stagger: { amount: Math.min(1.4, el.querySelectorAll('.split-word').length * 0.07) },
       scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
 
-    gsap.to(portrait, { y: -36, ease: 'none', scrollTrigger: { trigger: portrait, start: 'top 20%', end: 'bottom top', scrub: true } });
+    gsap.to(frame, { y: -36, ease: 'none', scrollTrigger: { trigger: frame, start: 'top 20%', end: 'bottom top', scrub: true,
+      onUpdate: (self) => { counter.textContent = `${site.homePage.frame} ${String(1 + Math.round(self.progress * 239)).padStart(4, '0')}`; } } });
+
+    // Each station lights up as the line reaches it.
+    view.querySelectorAll('.ab-job').forEach((job) => ScrollTrigger.create({ trigger: job, start: 'top 70%',
+      onEnter: () => job.classList.add('lit'), onLeaveBack: () => job.classList.remove('lit') }));
+    statCounters(view);
 
     gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: 'none',
       scrollTrigger: { trigger: line, start: 'top 75%', end: 'bottom 65%', scrub: 0.6 } });

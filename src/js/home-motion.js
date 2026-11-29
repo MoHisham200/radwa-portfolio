@@ -4,7 +4,7 @@
 import { site } from '../data/site.js';
 import { gsap, ScrollTrigger } from './smooth.js';
 import { motionAllowed } from './scroll.js';
-import { timecode } from './fx.js';
+import { statCounters } from './numbers.js';
 
 export function homeMotion(view, { hero, frame, counter, work }) {
   if (!motionAllowed()) return () => {};
@@ -24,12 +24,7 @@ export function homeMotion(view, { hero, frame, counter, work }) {
       scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true,
         onUpdate: (self) => { counter.textContent = `${site.homePage.frame} ${String(1 + Math.round(self.progress * 239)).padStart(4, '0')}`; } } });
 
-    // Under each figure a counter runs two seconds of film as the number arrives.
-    view.querySelectorAll('.stat-code').forEach((code, i) => {
-      const reel = { at: 0 };
-      gsap.to(reel, { at: 2 + i / 24, duration: 1.8, ease: 'power2.out', onUpdate: () => { code.textContent = timecode(reel.at); },
-        scrollTrigger: { trigger: code, start: 'top 92%', once: true } });
-    });
+    statCounters(view);
     view.querySelectorAll('[data-parallax]').forEach((el) => {
       const depth = Number(el.dataset.parallax);
       gsap.fromTo(el, { y: depth }, { y: -depth, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });

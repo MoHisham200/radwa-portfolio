@@ -1,5 +1,6 @@
-// About: a short hero, WORK EXPERIENCE as a vertical reel of credits, EDUCATION, CORE SKILLS,
-// BEHIND THE SCENES on black, her teaching report and the letter, then two ways onward.
+// About, told as a film: the opening titles, WORK EXPERIENCE on a drawn timeline, EDUCATION,
+// CORE SKILLS, THE NUMBERS, BEHIND THE SCENES on a strip of film, then FIELD NOTES
+// (her teaching report and the message she received) and two ways onward.
 import { site } from '../../data/site.js';
 import { about as page } from '../../data/about.js';
 import { media } from '../../data/media.js';
@@ -7,32 +8,37 @@ import { photos } from '../config.js';
 import { h } from '../dom.js';
 import { fullName, picture } from '../parts.js';
 import { aboutMotion } from '../about-motion.js';
+import { storyFrame } from '../story-frame.js';
+import { numbers } from '../numbers.js';
+import { quotes } from '../quotes.js';
+import { band } from '../ticker.js';
+import { lightbox } from '../lightbox.js';
 
+const pad = (n) => String(n).padStart(2, '0');
 // Headlines arrive word by word; each word sits in a mask it rises out of.
-const split = (tag, cls, text) => h(tag, { class: cls, 'data-split-words': '' }, text.split(' ').flatMap((word, i, all) => [
+const words = (tag, cls, text) => h(tag, { class: cls, 'data-split-words': '' }, text.split(' ').flatMap((word, i, all) => [
   h('span', { class: 'split-mask' }, h('span', { class: 'split-word' }, word)), i < all.length - 1 ? ' ' : '']));
 const kicker = (text) => h('p', { class: 'ab-kicker', 'data-fade': '' }, text);
-const heading = (text) => split('h2', 'ab-title', text);
+const heading = (text) => words('h2', 'ab-title', text);
 
 function hero() {
-  const frame = h('figure', { class: 'ab-portrait' },
-    h('div', { class: 'ab-portrait-picture' },
-      picture(media.brand[photos.profile], `${site.ui.portraitOf} ${fullName}`, { loading: 'eager', fetchpriority: 'high', sizes: '(max-width: 56rem) 70vw, 22rem' }),
-      h('i', { class: 'ab-tint', 'aria-hidden': 'true' })),
-    h('figcaption', {}, `${site.broadcast.photo} · ${fullName}`));
+  const still = storyFrame({ first: photos.profile, eager: true });
   const element = h('section', { class: 'ab-hero' },
-    h('div', { class: 'wrap ab-hero-grid' },
-      frame,
-      h('div', { class: 'ab-hero-text' },
+    h('div', { class: 'wrap' },
+      h('div', { class: 'ab-opening' },
         kicker(site.sections.profile),
-        // Her own sentence is the page's headline.
-        split('h1', 'ab-intro', site.story.paragraphs[0]))));
-  return { element, frame };
+        words('h1', 'ab-name', fullName),
+        h('ul', { class: 'ab-roles', 'data-fade': '' }, site.ribbons.roles.map((role) => h('li', {}, role)))),
+      h('div', { class: 'ab-hero-grid' },
+        still.element,
+        // Her own sentence, in her own words.
+        h('div', { class: 'ab-hero-text' }, words('p', 'ab-intro', site.story.paragraphs[0])))));
+  return { element, still };
 }
 
 function experience() {
   const line = h('i', { class: 'ab-line', 'aria-hidden': 'true' });
-  const element = h('section', { class: 'ab-section' },
+  const element = h('section', { class: 'ab-section ab-ruled' },
     h('div', { class: 'wrap' },
       heading(page.experienceTitle),
       h('div', { class: 'ab-timeline' },
@@ -40,7 +46,7 @@ function experience() {
         h('ol', {}, page.experience.map((job) =>
           h('li', { class: 'ab-job', 'data-fade': '' },
             h('p', { class: 'ab-period' }, job.period),
-            h('div', {},
+            h('div', { class: 'ab-job-body' },
               h('h3', { class: 'ab-company' }, job.company),
               h('p', { class: 'ab-role' }, job.role),
               h('p', { class: 'ab-text' }, job.text))))))));
@@ -52,48 +58,54 @@ const education = () =>
     h('div', { class: 'wrap ab-columns' },
       heading(page.educationTitle),
       h('div', { class: 'ab-degree', 'data-fade': '' },
+        h('p', { class: 'ab-period' }, page.education.year),
         h('h3', {}, page.education.degree),
-        h('p', {}, page.education.school),
-        h('p', { class: 'ab-period' }, page.education.year))));
+        h('p', {}, page.education.school))));
 
 const skills = () =>
-  h('section', { class: 'ab-section ab-ruled' },
+  h('section', { class: 'ab-section ab-ruled ab-skills-section' },
     h('div', { class: 'wrap ab-columns' },
       heading(page.skillsTitle),
-      h('ul', { class: 'ab-skills', 'data-fade': '' }, page.skills.map((skill) => h('li', {}, skill)))));
+      h('ul', { class: 'ab-skills' }, page.skills.map((skill) => h('li', { 'data-fade': '' }, skill)))),
+    band(page.skills, { cls: 'home-ticker-thin ab-skills-band', speed: 24 }));
 
-// Each still keeps its own shape and is never shown larger than its resolution allows.
-const still = (key, alt, cls) =>
-  h('figure', { class: `ab-still ${cls}`, 'data-fade': '' },
-    picture(media.brand[key], alt, { sizes: '(max-width: 56rem) 92vw, 40rem' }));
+const figures = () => h('section', { class: 'ab-section ab-figures', 'aria-label': site.sections.numbers }, h('div', { class: 'wrap' }, numbers()));
 
-const behind = () =>
-  h('section', { class: 'ab-section ab-dark' },
+// A contact sheet: both stills share one height, so the strip has no gaps. Each keeps its
+// own shape, and the widths stay small enough for the pictures to remain sharp.
+function behind() {
+  const shots = [[photos.onSet, site.ui.onSetPhoto], [photos.teaching, site.ui.teamPhoto]];
+  const viewer = lightbox(shots.map(([key]) => media.brand[key]), (i) => shots[i][1]);
+  const frames = shots.map(([key, alt], i) => {
+    const image = media.brand[key];
+    const button = h('button', { type: 'button', class: 'ab-cell fx-photo', 'aria-label': alt },
+      picture(image, alt, { sizes: '(max-width: 48rem) 88vw, 40rem' }));
+    button.addEventListener('click', () => viewer.open(i, button));
+    return h('figure', { class: 'ab-frame', style: `--r:${(image.w / image.h).toFixed(4)}`, 'data-fade': '' },
+      button, h('figcaption', {}, `${site.broadcast.scene} ${pad(i + 1)}`));
+  });
+  const element = h('section', { class: 'ab-section ab-dark' },
     h('div', { class: 'wrap' },
       heading(page.behindTitle),
-      h('div', { class: 'ab-gallery' },
-        still(photos.onSet, site.ui.onSetPhoto, 'ab-still-wide'),
-        still(photos.teaching, site.ui.teamPhoto, 'ab-still-tall'))));
-
-function report() {
-  const { teaching, sections } = site;
-  return h('section', { class: 'ab-section' },
-    h('div', { class: 'wrap ab-columns' },
-      h('div', {}, kicker(sections.specialReport), heading(teaching.title)),
-      h('div', { class: 'ab-prose' },
-        h('p', { class: 'ab-lead', 'data-fade': '' }, teaching.lead),
-        teaching.paragraphs.map((text) => h('p', { 'data-fade': '' }, text)))));
+      h('div', { class: 'ab-sheet' }, frames)),
+    viewer.element);
+  return { element, destroy: viewer.destroy };
 }
 
-// The Turkish participant's message, word for word.
-const letters = () =>
-  h('section', { class: 'ab-section ab-ruled' },
-    h('div', { class: 'wrap ab-letter' },
-      h('h2', { class: 'ab-kicker', 'data-fade': '' }, site.sections.letters),
-      site.letters.items.map((letter) =>
-        h('figure', { 'data-fade': '' },
-          h('blockquote', {}, h('p', {}, letter.text)),
-          h('figcaption', {}, letter.sender)))));
+// Her teaching report introduces the message that follows it; both are word for word.
+function notes() {
+  const { teaching, sections, letters } = site;
+  const shown = quotes(letters.items);
+  const element = h('section', { class: 'ab-section fn' },
+    h('div', { class: 'wrap' },
+      h('div', { class: 'fn-intro' },
+        kicker(sections.letters),
+        heading(teaching.title),
+        h('p', { class: 'fn-lead', 'data-fade': '' }, teaching.lead),
+        teaching.paragraphs.map((text) => h('p', { 'data-fade': '' }, text))),
+      shown.element));
+  return { element, destroy: shown.destroy };
+}
 
 const closing = () =>
   h('section', { class: 'ab-section ab-dark ab-closing' },
@@ -104,9 +116,12 @@ const closing = () =>
 export function about() {
   const top = hero();
   const jobs = experience();
+  const sheet = behind();
+  const field = notes();
   return {
     title: site.sections.profile,
-    nodes: [top.element, jobs.element, education(), skills(), behind(), report(), letters(), closing()],
-    mount: (view) => aboutMotion(view, { portrait: top.frame, line: jobs.line }),
+    nodes: [top.element, jobs.element, education(), skills(), figures(), sheet.element, field.element, closing()],
+    mount: (view) => aboutMotion(view, { frame: top.still.element, counter: top.still.counter, line: jobs.line }),
+    destroy: () => { top.still.destroy(); sheet.destroy(); field.destroy(); },
   };
 }

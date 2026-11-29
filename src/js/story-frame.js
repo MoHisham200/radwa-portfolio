@@ -7,10 +7,10 @@ import { h } from './dom.js';
 import { fullName, picture } from './parts.js';
 import { motionAllowed } from './scroll.js';
 
-export function storyFrame() {
+export function storyFrame({ first = photos.homeStory, eager = false } = {}) {
   const name = `${site.ui.portraitOf} ${fullName}`;
-  const keys = [photos.homeStory, ...photos.hero.filter((key) => key !== photos.homeStory)];
-  const shots = keys.map((key, i) => picture(media.brand[key], i ? '' : name, { class: `sf-shot ${i ? '' : 'on'}`, sizes: '(max-width: 56rem) 80vw, 26rem' }));
+  const keys = [first, ...photos.hero.filter((key) => key !== first)];
+  const shots = keys.map((key, i) => picture(media.brand[key], i ? '' : name, { class: `sf-shot ${i ? '' : 'on'}`, loading: eager && !i ? 'eager' : 'lazy', sizes: '(max-width: 56rem) 80vw, 26rem' }));
   const counter = h('span', {}, `${site.homePage.frame} 0001`);
   const element = h('figure', { class: 'story-frame' },
     h('div', { class: 'story-frame-bar', 'aria-hidden': 'true' }, counter, h('span', { class: 'timecode' }, '00:00:00:00')),
