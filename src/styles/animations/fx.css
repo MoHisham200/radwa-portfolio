@@ -30,6 +30,9 @@ html:not(.motion) .film-progress { display: none; }
 .motion.lite .footer::after, .motion.lite .home-closing::after, .motion.lite .ab-dark::after, .rs-dark::after, .motion.lite .pj-dark::after, .motion.lite .wk-close::after { animation: none; }
 @media (max-width: 48rem) { .footer::after, .home-closing::after, .ab-dark::after, .rs-dark::after, .pj-dark::after, .wk-close::after { opacity: .04; } }
 
+/* The dark skills cards (About) carry a still, faint grain; the light card stays clean. */
+.sk-dark .sk-face::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--grain); opacity: .07; pointer-events: none; }
+
 /* ---------- Scene slates ---------- */
 .fx-slate { margin: 0 0 .9rem; font: 500 .625rem/1.5 var(--f-detail); letter-spacing: .28em; text-transform: uppercase; opacity: .72; }
 

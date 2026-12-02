@@ -47,6 +47,14 @@ export const time = {
   teamPhoto: 1900, // the photo coming into exposure
   teamText: 1300, // the words that follow the arrow
 
+  // Core skills deck (About)
+  deckDeal: 1000, // each card dealt into the stack
+  deckDealStagger: 180,
+  deckThrow: 560, // a card thrown aside
+  deckSettle: 700, // the cards behind moving up
+  deckReturn: 650, // a card springing back when not thrown far enough
+  deckFade: 360, // reduced motion: cards change with a soft fade
+
   // Results page
   rsTitle: 1700, // a case study's title card, slow and calm
   rsRow: 950, // each strategy row

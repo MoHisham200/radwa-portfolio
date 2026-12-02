@@ -14,6 +14,7 @@ import { quotes } from '../quotes.js';
 import { band } from '../ticker.js';
 import { lightbox } from '../lightbox.js';
 import { markWords, inkArrow } from '../ink-mark.js';
+import { skillDeck } from '../skill-deck.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 // Headlines arrive word by word; each word sits in a mask it rises out of.
@@ -63,12 +64,17 @@ const education = () =>
         h('h3', {}, page.education.degree),
         h('p', {}, page.education.school))));
 
-const skills = () =>
-  h('section', { class: 'ab-section ab-ruled ab-skills-section' },
-    h('div', { class: 'wrap ab-columns' },
-      heading(page.skillsTitle),
-      h('ul', { class: 'ab-skills' }, page.skills.map((skill) => h('li', { 'data-fade': '' }, skill)))),
+// The skills as a deck of title cards, three to a card (skill-deck.js).
+function skills() {
+  const deck = skillDeck({ skills: page.skills, perCard: page.skillsPerCard, label: page.skillsDeckLabel,
+    hint: page.skillsHint, prev: page.skillsPrev, next: page.skillsNext });
+  const element = h('section', { class: 'ab-section ab-ruled ab-skills-section' },
+    h('div', { class: 'wrap sk' },
+      h('div', { class: 'sk-head' }, heading(page.skillsTitle), deck.hint),
+      deck.deck, deck.list, deck.controls),
     band(page.skills, { cls: 'home-ticker-thin ab-skills-band', speed: 24 }));
+  return { element, mount: deck.mount, destroy: deck.destroy };
+}
 
 const figures = () => h('section', { class: 'ab-section ab-figures', 'aria-label': site.sections.numbers }, h('div', { class: 'wrap' }, numbers()));
 
@@ -124,10 +130,11 @@ export function about() {
   const jobs = experience();
   const sheet = behind();
   const field = notes();
+  const deck = skills();
   return {
     title: site.sections.profile,
-    nodes: [top.element, jobs.element, education(), skills(), figures(), sheet.element, bridge(), field.element, closing()],
-    mount: (view) => aboutMotion(view, { frame: top.still.element, counter: top.still.counter, line: jobs.line }),
-    destroy: () => { top.still.destroy(); sheet.destroy(); field.destroy(); },
+    nodes: [top.element, jobs.element, education(), deck.element, figures(), sheet.element, bridge(), field.element, closing()],
+    mount: (view) => { deck.mount(); return aboutMotion(view, { frame: top.still.element, counter: top.still.counter, line: jobs.line }); },
+    destroy: () => { top.still.destroy(); sheet.destroy(); field.destroy(); deck.destroy(); },
   };
 }

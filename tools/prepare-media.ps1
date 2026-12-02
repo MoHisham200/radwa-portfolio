@@ -214,7 +214,7 @@ foreach ($slug in $slugs) {
   # An Instagram carousel post kept apart from the regular designs (content/projects/<slug>/carousel).
   $carouselFolder = Join-Path $content "projects\$slug\carousel"
   if (Test-Path $carouselFolder) {
-    $slides = @(Get-ChildItem $carouselFolder -File | Where-Object { $_.Extension -match '^\.(jpe?g|png)$' -and $_.BaseName -match '^\d+$' } | Sort-Object { [int]$_.BaseName })
+    $slides = @(Get-ChildItem $carouselFolder -File | Where-Object { $_.Extension -match '^\.(jpe?g|png)$' -and $_.BaseName -match '^\d+$' } | Sort-Object { [int]$_.BaseName } -Descending)
     $lines += '      carousel: ['
     for ($c = 0; $c -lt $slides.Count; $c++) {
       $name = 'carousel-{0:D2}' -f ($c + 1)

@@ -91,10 +91,10 @@ export const media = {
       videos: [
       ],
       carousel: [
-        { src: at('img/projects/sheraa/carousel-01.webp'), w: 960, h: 1200, small: [360, 720] },
-        { src: at('img/projects/sheraa/carousel-02.webp'), w: 960, h: 1200, small: [360, 720] },
-        { src: at('img/projects/sheraa/carousel-03.webp'), w: 960, h: 1200, small: [360, 720] },
         { src: at('img/projects/sheraa/carousel-04.webp'), w: 960, h: 1200, small: [360, 720] },
+        { src: at('img/projects/sheraa/carousel-03.webp'), w: 960, h: 1200, small: [360, 720] },
+        { src: at('img/projects/sheraa/carousel-02.webp'), w: 960, h: 1200, small: [360, 720] },
+        { src: at('img/projects/sheraa/carousel-01.webp'), w: 960, h: 1200, small: [360, 720] },
       ],
     },
     sliply: {

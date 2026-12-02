@@ -20,6 +20,12 @@ export const about = {
     'Social Media Campaigns', 'Trend Research & Analysis', 'Audience Research', 'Team Leadership', 'Brand Communication',
     'Market Research', 'Strategic Thinking', 'AI Tools & Workflow Optimization',
   ],
+  // The skills deck: three skills to a card. Interface words only, not client copy.
+  skillsPerCard: 3,
+  skillsHint: 'Drag a card aside, or use Next',
+  skillsDeckLabel: 'Core skills, one card at a time',
+  skillsPrev: 'Previous',
+  skillsNext: 'Next',
   behindTitle: 'BEHIND THE SCENES',
   contactButton: 'GET IN TOUCH',
 };

@@ -17,6 +17,7 @@
   --color-line: #C6C6C3; /* rules and quiet details */
   --color-soft: #D6D6D3; /* soft accent on dark */
   --color-burgundy-bright: #A3343E; /* owner-approved: the ink mark on dark sections only */
+  --color-light: #FAFAFA; /* owner-approved (2026-11-29): the light skills card */
 
   /* Names the components use, all taken from the theme above. */
   --paper: var(--color-surface);

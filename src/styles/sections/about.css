@@ -46,10 +46,48 @@
 .ab-degree h3 { font-family: var(--f-head); font-weight: 300; font-size: clamp(1.15rem, 2.4vw, 1.55rem); line-height: 1.35; }
 .ab-degree p { color: var(--color-text-muted); }
 .ab-degree .ab-period { color: var(--color-primary); }
-.ab-skills { display: flex; flex-wrap: wrap; gap: .65rem; margin: 0; padding: 0; list-style: none; }
-.ab-skills li { padding: .75rem 1.1rem; border: 1px solid rgb(var(--rgb-ink) / 22%); border-radius: 2px; font: 350 .9375rem/1.35 var(--f-body); background: linear-gradient(var(--color-primary), var(--color-primary)) left / 0% 100% no-repeat; transition: background-size .55s var(--e-out), color .35s ease, border-color .35s ease; }
-@media (hover: hover) { .ab-skills li:hover { background-size: 100% 100%; border-color: var(--color-primary); color: var(--color-background); } }
-.ab-skills-section { padding-bottom: 0; }
+.ab-skills-section { padding-bottom: 0; overflow-x: clip; } /* a thrown card never widens the page */
+
+/* ---------- Core skills: a deck of old-film title cards ---------- */
+/* Phones: heading, deck, controls. Desktop: words and controls left, the deck large on the right. */
+.sk { display: grid; gap: 1.75rem; grid-template-areas: "head" "deck" "ctrl"; --card-w: min(100% - 2.5rem, 21rem); --card-h: 25rem; }
+.sk-head { grid-area: head; min-width: 0; }
+.sk-hint { margin-top: 1rem; font: 500 .75rem/1.6 var(--f-detail); letter-spacing: .16em; text-transform: uppercase; color: var(--color-text-muted); }
+.sk-deck { grid-area: deck; min-width: 0; border-radius: 4px; }
+.sk-deck:focus-visible { outline: 2px solid var(--color-primary); outline-offset: .5rem; }
+.sk-stage { position: relative; height: calc(var(--card-h) + 3rem); }
+.sk-card { position: absolute; top: 2.25rem; left: calc(50% - var(--card-w) / 2); width: var(--card-w); height: var(--card-h); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.sk-face { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 1.6rem 1.5rem 1.75rem; border-radius: 3px; box-shadow: 0 1.75rem 3rem -1.75rem rgb(var(--rgb-shade) / 55%), 0 .25rem .75rem -.25rem rgb(var(--rgb-shade) / 22%); transition: transform var(--t-hover) var(--e-out); }
+/* The thin inner frame of a title card. */
+.sk-face::before { content: ""; position: absolute; inset: .6rem; border: 1px solid currentColor; opacity: .3; pointer-events: none; }
+.sk-burgundy .sk-face { background: var(--color-primary); color: var(--color-background); }
+.sk-green .sk-face { background: var(--color-accent); color: var(--color-background); }
+.sk-black .sk-face { background: var(--color-secondary); color: var(--color-background); }
+.sk-light .sk-face { background: var(--color-light); color: var(--color-text); box-shadow: 0 1.75rem 3rem -1.75rem rgb(var(--rgb-shade) / 40%), 0 0 0 1px rgb(var(--rgb-ink) / 10%); }
+.sk-count { position: relative; font: 500 .75rem/1.4 var(--f-detail); letter-spacing: .2em; opacity: .78; }
+.sk-list { position: relative; display: grid; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+.sk-list li { display: grid; gap: .3rem; }
+.sk-num { font: 500 .6875rem/1.4 var(--f-detail); letter-spacing: .18em; opacity: .7; }
+.sk-light .sk-num { color: var(--color-primary); opacity: 1; }
+.sk-name { font-family: var(--f-head); font-weight: 350; font-size: clamp(1.3rem, 1.05rem + 1.1vw, 1.95rem); line-height: 1.18; overflow-wrap: anywhere; }
+.sk-dark :focus-visible { outline-color: var(--color-background); }
+/* The top card lifts a little under the mouse (not while dragging). */
+@media (hover: hover) { .sk-deck:not(.dragging) .sk-card.is-top:hover .sk-face { transform: translateY(-.3rem); } }
+.sk-controls { grid-area: ctrl; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem 1.25rem; }
+.sk-counter { min-width: 5.5rem; text-align: center; font: 500 .875rem/1.4 var(--f-detail); letter-spacing: .18em; font-variant-numeric: tabular-nums; }
+.sk-btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-width: 2.75rem; min-height: 2.75rem; padding: .6rem 1.1rem; border: 1px solid rgb(var(--rgb-ink) / 35%); border-radius: 2px; background: transparent; color: var(--color-text); font: 600 .75rem/1.4 var(--f-detail); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: border-color var(--t-hover) ease, color var(--t-hover) ease, background-color var(--t-hover) ease; }
+.sk-prev::before { content: "\2190"; }
+.sk-next::after { content: "\2192"; }
+@media (hover: hover) { .sk-btn:hover { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-background); } }
+.sk-btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+@media (max-width: 23.99rem) { .sk-controls { gap: .5rem; } .sk-btn { padding-inline: .7rem; letter-spacing: .1em; } .sk-counter { min-width: 4.5rem; letter-spacing: .1em; } }
+@media (min-width: 48rem) { .sk { --card-w: 25rem; --card-h: 27rem; } }
+@media (min-width: 64rem) {
+  .sk { grid-template-columns: minmax(0, 1fr) minmax(0, 32rem); grid-template-areas: "head deck" "ctrl deck"; column-gap: 4rem; row-gap: 2.5rem; align-items: start; --card-w: 28rem; --card-h: 30rem; }
+  .sk-head { align-self: end; }
+  .sk-controls { justify-content: flex-start; flex-wrap: nowrap; gap: 1rem; }
+  .sk-head .ab-title { font-size: clamp(2.2rem, 3.6vw, 3.25rem); }
+}
 .ab-skills-band { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
 .ab-figures .home-numbers { margin-top: 0; padding-top: 0; }
 .ab-figures .home-numbers::before { display: none; }
