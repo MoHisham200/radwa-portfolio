@@ -108,3 +108,7 @@
 @media (max-width: 23rem) { .ab-title { font-size: 1.3rem; } }
 /* Beside its text, a long word stays inside its own column. */
 @media (min-width: 56rem) { .ab-columns .ab-title { font-size: clamp(1.4rem, 2.5vw, 2.1rem); } }
+
+/* The arrow from the team photo to the words about them: it straddles the edge of the black part and takes no room. */
+.ab-bridge { position: relative; z-index: 2; height: 0; }
+.ab-bridge .ink-arrow { top: -3.25rem; }

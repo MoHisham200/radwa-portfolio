@@ -21,7 +21,7 @@ export const projects = [
     tagline: null,
     headline: 'Some brands are built. Others are born from a vision.',
     story:
-      'I started this journey from scratch, founding and building a Saudi digital marketing company from the ground up — turning an initial idea into a brand with its own identity, direction, and vision.',
+      'I started this journey from scratch, founding and building a Saudi digital marketing company from the ground up, turning an initial idea into a brand with its own identity, direction, and vision.',
     role: {
       title: 'Social Media Specialist',
       items: ['Brand development', 'Marketing strategy', 'planning'],

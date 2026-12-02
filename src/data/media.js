@@ -13,21 +13,22 @@ export const media = {
   projects: {
     tjartii: {
       images: [
-        { src: at('img/projects/tjartii/01.webp'), w: 1200, h: 1200, small: [360, 720] },
-        { src: at('img/projects/tjartii/02.webp'), w: 960, h: 1200, small: [360, 720] },
-        { src: at('img/projects/tjartii/03.webp'), w: 960, h: 1200, small: [360, 720] },
-        { src: at('img/projects/tjartii/04.webp'), w: 960, h: 1200, small: [360, 720] },
+        { src: at('img/projects/tjartii/01.webp'), w: 960, h: 1200, small: [360, 720] },
+        { src: at('img/projects/tjartii/02.webp'), w: 1200, h: 1200, small: [360, 720] },
+        { src: at('img/projects/tjartii/03.webp'), w: 968, h: 1200, small: [360, 720] },
+        { src: at('img/projects/tjartii/04.webp'), w: 1179, h: 1178, small: [360, 720] },
         { src: at('img/projects/tjartii/05.webp'), w: 960, h: 1200, small: [360, 720] },
         { src: at('img/projects/tjartii/06.webp'), w: 1200, h: 1200, small: [360, 720] },
-        { src: at('img/projects/tjartii/07.webp'), w: 1080, h: 1080, small: [360, 720] },
-        { src: at('img/projects/tjartii/08.webp'), w: 1080, h: 1080, small: [360, 720] },
-        { src: at('img/projects/tjartii/09.webp'), w: 968, h: 1200, small: [360, 720] },
-        { src: at('img/projects/tjartii/10.webp'), w: 1179, h: 1178, small: [360, 720] },
+        { src: at('img/projects/tjartii/07.webp'), w: 960, h: 1200, small: [360, 720] },
+        { src: at('img/projects/tjartii/08.webp'), w: 960, h: 1200, small: [360, 720] },
+        { src: at('img/projects/tjartii/09.webp'), w: 1080, h: 1080, small: [360, 720] },
+        { src: at('img/projects/tjartii/10.webp'), w: 1080, h: 1080, small: [360, 720] },
       ],
       videos: [
         { src: at('video/tjartii-01.mp4'), w: 1280, h: 720 },
         { src: at('video/tjartii-02.mp4'), w: 720, h: 1280 },
       ],
+      logo: { src: at('video/tjartii-logo.mp4'), poster: at('img/projects/tjartii/logo-poster.webp'), w: 1280, h: 720 },
     },
     besharp: {
       images: [
@@ -47,15 +48,18 @@ export const media = {
     },
     digitopia: {
       images: [
-        { src: at('img/projects/digitopia/01.webp'), w: 1200, h: 1200, small: [360, 720] },
-        { src: at('img/projects/digitopia/02.webp'), w: 960, h: 1200, small: [360, 720] },
-        { src: at('img/projects/digitopia/03.webp'), w: 1080, h: 1080, small: [360, 720] },
+        { src: at('img/projects/digitopia/01.webp'), w: 1080, h: 1080, small: [360, 720] },
+        { src: at('img/projects/digitopia/02.webp'), w: 1080, h: 1080, small: [360, 720] },
+        { src: at('img/projects/digitopia/03.webp'), w: 1200, h: 1200, small: [360, 720] },
         { src: at('img/projects/digitopia/04.webp'), w: 960, h: 1200, small: [360, 720] },
-        { src: at('img/projects/digitopia/05.webp'), w: 1080, h: 1080, small: [360, 720] },
+        { src: at('img/projects/digitopia/05.webp'), w: 960, h: 1200, small: [360, 720] },
         { src: at('img/projects/digitopia/06.webp'), w: 960, h: 1200, small: [360, 720] },
+        { src: at('img/projects/digitopia/07.webp'), w: 1080, h: 1080, small: [360, 720] },
+        { src: at('img/projects/digitopia/08.webp'), w: 960, h: 1200, small: [360, 720] },
       ],
       videos: [
       ],
+      logo: { src: at('video/digitopia-logo.mp4'), poster: at('img/projects/digitopia/logo-poster.webp'), w: 1500, h: 1500 },
     },
     mapcore: {
       images: [
@@ -86,6 +90,12 @@ export const media = {
       ],
       videos: [
       ],
+      carousel: [
+        { src: at('img/projects/sheraa/carousel-01.webp'), w: 960, h: 1200, small: [360, 720] },
+        { src: at('img/projects/sheraa/carousel-02.webp'), w: 960, h: 1200, small: [360, 720] },
+        { src: at('img/projects/sheraa/carousel-03.webp'), w: 960, h: 1200, small: [360, 720] },
+        { src: at('img/projects/sheraa/carousel-04.webp'), w: 960, h: 1200, small: [360, 720] },
+      ],
     },
     sliply: {
       images: [
@@ -103,11 +113,11 @@ export const media = {
       images: [
         { src: at('img/projects/nifas/01.webp'), w: 960, h: 1200, small: [360, 720] },
         { src: at('img/projects/nifas/02.webp'), w: 960, h: 1200, small: [360, 720] },
-        { src: at('img/projects/nifas/03.webp'), w: 960, h: 1200, small: [360, 720] },
-        { src: at('img/projects/nifas/04.webp'), w: 960, h: 1200, small: [360, 720] },
+        { src: at('img/projects/nifas/03.webp'), w: 972, h: 1200, small: [360, 720] },
+        { src: at('img/projects/nifas/04.webp'), w: 971, h: 1200, small: [360, 720] },
         { src: at('img/projects/nifas/05.webp'), w: 960, h: 1200, small: [360, 720] },
-        { src: at('img/projects/nifas/06.webp'), w: 972, h: 1200, small: [360, 720] },
-        { src: at('img/projects/nifas/07.webp'), w: 971, h: 1200, small: [360, 720] },
+        { src: at('img/projects/nifas/06.webp'), w: 960, h: 1200, small: [360, 720] },
+        { src: at('img/projects/nifas/07.webp'), w: 960, h: 1200, small: [360, 720] },
       ],
       videos: [
       ],
@@ -124,5 +134,9 @@ export const media = {
       videos: [
       ],
     },
+  },
+  results: {
+    'case-study-01': { src: at('img/results/case-study-01.webp'), w: 1600, h: 773, small: [720, 1200] },
+    'case-study-02': { src: at('img/results/case-study-02.webp'), w: 1600, h: 1134, small: [720, 1200] },
   },
 };

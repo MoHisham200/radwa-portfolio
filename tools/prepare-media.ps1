@@ -16,14 +16,20 @@ $slugs = 'tjartii', 'besharp', 'digitopia', 'mapcore', 'sheraa', 'sliply', 'nifa
 $brand = 'on-set', 'radwa-portrait 2', 'radwa-portrait 3', 'radwa-portrait', 'teaching-team'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
+# Logo animations: kept at their real size unless listed here (width = height for a square one),
+# and the quality (crf) used for each.
+$logoSide = @{ digitopia = 1500 }
+$logoCrf = @{ digitopia = 23 }
+
 # Designs left out of the site (file names, matched with -like).
 #  - analytics screenshots are not designs
-#  - Tjartii: the best 10 of 15 are kept (docs/media-inventory.md says why the others are out)
+#  - Tjartii: the best 10 of 15 are kept (docs/media-inventory.md says why the others are out):
+#    the logo mock-up, the holiday greeting, the first slide of a swipe post, the mock social
+#    post and the one using film characters owned by others.
 $skip = @{
   nifas = '*Monthly Report*', '*4.20.28 PM (4)*'
+  tjartii = 'Artboard 2 (21) (1).png', 'eid-1.png', '*11.15.33 PM (4) (1).jpeg', '*10.26.01 AM.jpeg', '*2024-09-05 at 12.14.17 PM.jpeg'
 }
-# Tjartii's dropped designs by position in the name-sorted folder.
-$dropByNumber = @{ tjartii = 6, 7, 10, 12, 13 }
 
 function Find-Tool($name) {
   $found = (Get-Command $name -ErrorAction SilentlyContinue).Source
@@ -40,10 +46,10 @@ $ffprobe = Find-Tool 'ffprobe'
 $work = Join-Path ([IO.Path]::GetTempPath()) 'radwa-media'
 New-Item -ItemType Directory -Force $work | Out-Null
 
-function Save-Webp($bitmap, $to) {
+function Save-Webp($bitmap, $to, $quality = 78) {
   $png = Join-Path $work 'step.png'
   $bitmap.Save($png, [System.Drawing.Imaging.ImageFormat]::Png)
-  & $ffmpeg -hide_banner -loglevel error -y -i $png -c:v libwebp -quality 78 -compression_level 6 -preset picture $to
+  & $ffmpeg -hide_banner -loglevel error -y -i $png -c:v libwebp -quality $quality -compression_level 6 -preset picture $to
   if ($LASTEXITCODE) { throw "ffmpeg failed for $to" }
 }
 
@@ -89,7 +95,7 @@ function Hide-Areas($image, $areas) {
 }
 
 # Writes <name>.webp plus 360 and 720 wide copies, and returns the size line for media.js.
-function Export-Picture($from, $folder, $name, $maxSide) {
+function Export-Picture($from, $folder, $name, $maxSide, $quality = 78, $widths = @(360, 720)) {
   $image = [System.Drawing.Image]::FromFile($from)
   try {
     if ($image.PropertyIdList -contains 274) {
@@ -104,13 +110,13 @@ function Export-Picture($from, $folder, $name, $maxSide) {
       $full = Resize-Bitmap $hidden $w $h
       $hidden.Dispose()
     } else { $full = Resize-Bitmap $image $w $h }
-    Save-Webp $full (Join-Path $folder "$name.webp")
+    Save-Webp $full (Join-Path $folder "$name.webp") $quality
     $sizes = @()
-    foreach ($small in 360, 720) {
+    foreach ($small in $widths) {
       # A copy almost as wide as the full picture would only add weight.
       if ($small -gt $w * 0.9) { continue }
       $copy = Resize-Bitmap $full $small ([int][Math]::Round($h * $small / $w))
-      Save-Webp $copy (Join-Path $folder "$name-$small.webp")
+      Save-Webp $copy (Join-Path $folder "$name-$small.webp") $quality
       $copy.Dispose()
       $sizes += $small
     }
@@ -154,9 +160,12 @@ foreach ($slug in $slugs) {
       $file = $_
       $file.Extension -match '^\.(jpe?g|png)$' -and -not ($skip[$slug] | Where-Object { $file.Name -like $_ })
     } | Sort-Object Name)
+  # Files named with a plain number (1, 2, 02, 10) come first in numeric order, whatever the
+  # extension; every other file follows in its name order.
+  $numbered = @($all | Where-Object { $_.BaseName -match '^\d+$' } | Sort-Object { [int]$_.BaseName })
+  $all = @($numbered) + @($all | Where-Object { $_.BaseName -notmatch '^\d+$' })
   $n = 0
   for ($i = 0; $i -lt $all.Count; $i++) {
-    if ($dropByNumber[$slug] -contains ($i + 1)) { continue }
     $n++; $name = '{0:D2}' -f $n
     $size = Export-Picture $all[$i].FullName $folder $name 1200
     $lines += "        { src: at('img/projects/$slug/$name.webp'), $size },"
@@ -180,8 +189,52 @@ foreach ($slug in $slugs) {
     $w, $h = $probe.Trim().Split(',')[0..1]
     $lines += "        { src: at('video/$name'), w: $w, h: $h },"
   }
-  $lines += '      ],', '    },'
+  $lines += '      ],'
+  # A logo animation (videos/logo.mp4) gets its own screen: kept at its real size, no sound,
+  # high quality so the logo's edges stay clean, plus a poster frame near its end.
+  $logo = Join-Path $content "projects\$slug\videos\logo.mp4"
+  if (Test-Path $logo) {
+    $logoName = "$slug-logo.mp4"
+    $logoTarget = Join-Path $videoOut $logoName
+    $posterName = 'logo-poster.webp'
+    if (-not ($SkipVideo -and (Test-Path $logoTarget))) {
+      $logoFit = if ($logoSide[$slug]) { @('-vf', "scale=$($logoSide[$slug]):$($logoSide[$slug]):flags=lanczos") } else { @() }
+      $crf = if ($logoCrf[$slug]) { $logoCrf[$slug] } else { 21 }
+      & $ffmpeg -hide_banner -loglevel error -y -i $logo -map 0:v:0 -an @logoFit -c:v libx264 -preset slow -crf $crf -profile:v high -pix_fmt yuv420p -map_metadata -1 -movflags +faststart $logoTarget
+      if ($LASTEXITCODE) { throw "ffmpeg failed for $logoName" }
+    }
+    $length = [double](& $ffprobe -v error -show_entries format=duration -of csv=p=0 $logoTarget)
+    $at = [Math]::Max(0, $length - 0.4).ToString([Globalization.CultureInfo]::InvariantCulture)
+    & $ffmpeg -hide_banner -loglevel error -y -ss $at -i $logoTarget -frames:v 1 -c:v libwebp -quality 92 -compression_level 6 -preset picture (Join-Path $folder $posterName)
+    if ($LASTEXITCODE) { throw "ffmpeg failed for the $slug poster" }
+    $probe = & $ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 $logoTarget
+    $w, $h = $probe.Trim().Split(',')[0..1]
+    $lines += "      logo: { src: at('video/$logoName'), poster: at('img/projects/$slug/$posterName'), w: $w, h: $h },"
+  }
+  # An Instagram carousel post kept apart from the regular designs (content/projects/<slug>/carousel).
+  $carouselFolder = Join-Path $content "projects\$slug\carousel"
+  if (Test-Path $carouselFolder) {
+    $slides = @(Get-ChildItem $carouselFolder -File | Where-Object { $_.Extension -match '^\.(jpe?g|png)$' -and $_.BaseName -match '^\d+$' } | Sort-Object { [int]$_.BaseName })
+    $lines += '      carousel: ['
+    for ($c = 0; $c -lt $slides.Count; $c++) {
+      $name = 'carousel-{0:D2}' -f ($c + 1)
+      $size = Export-Picture $slides[$c].FullName $folder $name 1200
+      $lines += "        { src: at('img/projects/$slug/$name.webp'), $size },"
+    }
+    $lines += '      ],'
+  }
+  $lines += '    },'
   "$slug`: $n pictures, $v videos"
+}
+$lines += '  },', '  results: {'
+# Results dashboards hold small numbers: kept at their real size, high quality, wider copies.
+$resultsOut = Join-Path $root 'public\img\results'
+Reset-Folder $resultsOut
+$resultFiles = @(Get-ChildItem "$content\results" -File | Where-Object { $_.Extension -match '^\.(jpe?g|png)$' } | Sort-Object Name)
+for ($r = 0; $r -lt $resultFiles.Count; $r++) {
+  $key = 'case-study-{0:D2}' -f ($r + 1)
+  $size = Export-Picture $resultFiles[$r].FullName $resultsOut $key 2400 92 @(720, 1200)
+  $lines += "    '$key': { src: at('img/results/$key.webp'), $size },"
 }
 $lines += '  },', '};'
 [IO.File]::WriteAllText("$root\src\data\media.js", (($lines -join "`n") + "`n"), $utf8)

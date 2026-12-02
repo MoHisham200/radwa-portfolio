@@ -13,6 +13,7 @@ import { numbers } from '../numbers.js';
 import { quotes } from '../quotes.js';
 import { band } from '../ticker.js';
 import { lightbox } from '../lightbox.js';
+import { markWords, inkArrow } from '../ink-mark.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 // Headlines arrive word by word; each word sits in a mask it rises out of.
@@ -81,7 +82,8 @@ function behind() {
     const button = h('button', { type: 'button', class: 'ab-cell fx-photo', 'aria-label': alt },
       picture(image, alt, { sizes: '(max-width: 48rem) 88vw, 40rem' }));
     button.addEventListener('click', () => viewer.open(i, button));
-    return h('figure', { class: 'ab-frame', style: `--r:${(image.w / image.h).toFixed(4)}`, 'data-fade': '' },
+    // The team photo comes into exposure on its own (see about-motion.js); the other one rises in.
+    return h('figure', { class: 'ab-frame', style: `--r:${(image.w / image.h).toFixed(4)}`, ...(key === photos.teaching ? { 'data-exposure': '' } : { 'data-fade': '' }) },
       button, h('figcaption', {}, `${site.broadcast.scene} ${pad(i + 1)}`));
   });
   const element = h('section', { class: 'ab-section ab-dark' },
@@ -102,7 +104,7 @@ function notes() {
         kicker(sections.letters),
         heading(teaching.title),
         h('p', { class: 'fn-lead', 'data-fade': '' }, teaching.lead),
-        teaching.paragraphs.map((text) => h('p', { 'data-fade': '' }, text))),
+        teaching.paragraphs.map((text, i) => h('p', { 'data-fade': '' }, i === 0 ? markWords(text, teaching.mark) : text))),
       shown.element));
   return { element, destroy: shown.destroy };
 }
@@ -113,6 +115,10 @@ const closing = () =>
       h('a', { class: 'ab-btn ab-btn-solid', href: '#work' }, site.hero.viewWork),
       h('a', { class: 'ab-btn', href: '#contact' }, page.contactButton)));
 
+// An arrow from the team photo (the dark part above) down to the words about the team: drawn
+// across the edge between the two parts, taking no room of its own.
+const bridge = () => h('div', { class: 'ab-bridge', 'aria-hidden': 'true' }, inkArrow({ dark: 0.54 }));
+
 export function about() {
   const top = hero();
   const jobs = experience();
@@ -120,7 +126,7 @@ export function about() {
   const field = notes();
   return {
     title: site.sections.profile,
-    nodes: [top.element, jobs.element, education(), skills(), figures(), sheet.element, field.element, closing()],
+    nodes: [top.element, jobs.element, education(), skills(), figures(), sheet.element, bridge(), field.element, closing()],
     mount: (view) => aboutMotion(view, { frame: top.still.element, counter: top.still.counter, line: jobs.line }),
     destroy: () => { top.still.destroy(); sheet.destroy(); field.destroy(); },
   };

@@ -37,6 +37,22 @@ export const time = {
   heroSlide: 6000, // each photograph on the hero set
   heroFade: 1600, // photograph and sentence dissolve into the next
 
+  // Ink circle: one ring drawing itself, and the pause before the next ring
+  inkDraw: 1500,
+  inkStagger: 600,
+  inkArrow: 1500, // an arrow's shaft
+  inkHead: 380, // then its head
+
+  // Team photo section (About)
+  teamPhoto: 1900, // the photo coming into exposure
+  teamText: 1300, // the words that follow the arrow
+
+  // Results page
+  rsTitle: 1700, // a case study's title card, slow and calm
+  rsRow: 950, // each strategy row
+  rsStagger: 240, // between rows
+  rsProject: 2200, // the projection screen lighting up
+
   // Television
   staticBurst: 460,
   slideIn: 700,

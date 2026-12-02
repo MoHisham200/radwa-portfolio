@@ -1,8 +1,8 @@
 // Design choices (see docs/art-direction.md). Numbers index into src/data/media.js.
 // Cover image number per project.
 export const covers = {
-  tjartii: 10, besharp: 7, digitopia: 5, mapcore: 5,
-  sheraa: 3, sliply: 1, nifas: 2, rubaiyat: 2,
+  tjartii: 1, besharp: 1, digitopia: 1, mapcore: 5,
+  sheraa: 3, sliply: 1, nifas: 1, rubaiyat: 2,
 };
 
 export const featured = ['tjartii', 'besharp', 'digitopia', 'mapcore'];

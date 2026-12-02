@@ -23,12 +23,12 @@
 html:not(.motion) .film-progress { display: none; }
 
 /* ---------- Film grain and a faint projector flicker, on black areas only ---------- */
-.footer, .home-closing, .ab-dark, .pj-dark, .wk-close { position: relative; isolation: isolate; overflow: clip; }
-.footer::after, .home-closing::after, .ab-dark::after, .pj-dark::after, .wk-close::after { content: ""; position: absolute; inset: -8%; z-index: 5; background-image: var(--grain); opacity: .05; pointer-events: none; }
-.motion .footer::after, .motion .home-closing::after, .motion .ab-dark::after, .motion .pj-dark::after, .motion .wk-close::after { animation: fx-grain .8s steps(1) infinite; }
+.footer, .home-closing, .ab-dark, .rs-dark, .pj-dark, .wk-close { position: relative; isolation: isolate; overflow: clip; }
+.footer::after, .home-closing::after, .ab-dark::after, .rs-dark::after, .pj-dark::after, .wk-close::after { content: ""; position: absolute; inset: -8%; z-index: 5; background-image: var(--grain); opacity: .05; pointer-events: none; }
+.motion .footer::after, .motion .home-closing::after, .motion .ab-dark::after, .rs-dark::after, .motion .pj-dark::after, .motion .wk-close::after { animation: fx-grain .8s steps(1) infinite; }
 @keyframes fx-grain { 0% { transform: translate(0, 0); opacity: .05; } 17% { transform: translate(-3%, 2%); opacity: .062; } 33% { transform: translate(2%, -3%); opacity: .045; } 50% { transform: translate(-2%, -1%); opacity: .058; } 67% { transform: translate(3%, 2%); opacity: .04; } 83% { transform: translate(-1%, -3%); opacity: .055; } }
-.motion.lite .footer::after, .motion.lite .home-closing::after, .motion.lite .ab-dark::after, .motion.lite .pj-dark::after, .motion.lite .wk-close::after { animation: none; }
-@media (max-width: 48rem) { .footer::after, .home-closing::after, .ab-dark::after, .pj-dark::after, .wk-close::after { opacity: .04; } }
+.motion.lite .footer::after, .motion.lite .home-closing::after, .motion.lite .ab-dark::after, .rs-dark::after, .motion.lite .pj-dark::after, .motion.lite .wk-close::after { animation: none; }
+@media (max-width: 48rem) { .footer::after, .home-closing::after, .ab-dark::after, .rs-dark::after, .pj-dark::after, .wk-close::after { opacity: .04; } }
 
 /* ---------- Scene slates ---------- */
 .fx-slate { margin: 0 0 .9rem; font: 500 .625rem/1.5 var(--f-detail); letter-spacing: .28em; text-transform: uppercase; opacity: .72; }

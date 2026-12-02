@@ -96,3 +96,16 @@
 .lb-nav { display: flex; justify-content: center; gap: 1rem; }
 .lb-btn { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid rgb(var(--rgb-cream) / 40%); border-radius: 50%; background: transparent; color: var(--color-background); font: 400 1.2rem/1 var(--f-detail); transition: background-color var(--t-hover) ease, border-color var(--t-hover) ease; }
 @media (hover: hover) { .lb-btn:hover { border-color: var(--color-primary); background: var(--color-primary); } }
+
+/* ---------- Carousel post (Sheraa): right to left, one slide in view with the next peeking ---------- */
+.sc-stage { --sc-gap: 1rem; --sc-slide: 80%; }
+@media (min-width: 48rem) { .sc-stage { --sc-gap: 1.25rem; --sc-slide: calc((100% - 2 * var(--sc-gap)) / 2.5); } }
+.sc-track { display: flex; gap: var(--sc-gap); margin: 0; padding: 0; list-style: none; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
+.sc-track::-webkit-scrollbar { display: none; }
+.sc-track.dragging { scroll-snap-type: none; }
+.sc-track:focus-visible { outline-offset: 4px; }
+.sc-slide { flex: 0 0 var(--sc-slide); scroll-snap-align: start; scroll-snap-stop: always; }
+.sc-frame { padding: .45rem; border: 1px solid rgb(var(--rgb-cream) / 24%); aspect-ratio: var(--r); box-sizing: content-box; }
+.sc-frame img { display: block; width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+.sc-bar { direction: rtl; }
+.sc-position { direction: ltr; unicode-bidi: isolate; }

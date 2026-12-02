@@ -50,8 +50,15 @@ export function video(src, name) {
 }
 
 // A self-hosted video on a TV with its own play/pause button on the cabinet.
-export function videoTv(item, channel, name) {
+// `logo` (the logo animation): the screen takes the video's own ratio, shows a poster, loads only when near.
+export function videoTv(item, channel, name, { logo = false } = {}) {
   const player = video(item.src, name);
+  if (logo) {
+    player.setAttribute('poster', item.poster);
+    player.setAttribute('preload', 'none');
+    player.removeAttribute('src');
+    player.src = item.src;
+  }
   const button = h('button', { type: 'button', class: 'tv-btn', 'aria-label': `${site.ui.play} ${name}` }, site.ui.play);
   const sync = () => {
     const word = player.paused ? site.ui.play : site.ui.pause;
@@ -67,9 +74,12 @@ export function videoTv(item, channel, name) {
     else player.pause();
   });
   player.dataset.auto = 'true';
-  const shape = item.w > item.h ? 'wide' : 'tall';
-  return h('div', { class: `tv-unit ${shape === 'wide' ? 'tv-unit-wide' : ''}`, 'data-reveal': true },
+  const shape = logo ? 'logo' : item.w > item.h ? 'wide' : 'tall';
+  const unit = h('div', { class: `tv-unit ${shape === 'wide' ? 'tv-unit-wide' : ''} ${logo ? 'tv-unit-logo' : ''}`, 'data-reveal': true },
     tvSet({ shape, channel, title: name, screen: player, control: button }));
+  // Real pixel size and ratio of the file: the screen is never cropped and never shown larger than it is.
+  if (logo) unit.style.cssText = `--logo-w:${item.w}; --logo-r:${item.w} / ${item.h}; --logo-k:${item.w / item.h}`;
+  return unit;
 }
 
 const platforms = {

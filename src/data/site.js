@@ -13,6 +13,7 @@ export const site = {
   nav: [
     { label: 'Home', route: 'home' },
     { label: 'Work', route: 'work' },
+    { label: 'Results', route: 'results' },
     { label: 'About', route: 'about' },
     { label: 'Contact', route: 'contact' },
   ],
@@ -148,6 +149,7 @@ export const site = {
     play: 'Play',
     pause: 'Pause',
     reel: 'Reel',
+    logoReel: 'Logo',
     video: 'Video',
     design: 'design',
     portraitOf: 'Portrait of',
@@ -169,6 +171,8 @@ export const site = {
     masthead: 'THE RADWA SHOW',
     headline: 'BREAKING NEWS: CREATIVITY HAS A NEW NAME.',
     subheadline: 'A story about ideas, storytelling, strategy, and the woman behind the scenes',
+    // Words of the sentence above that get the ink circle (the text itself is never edited).
+    mark: ['storytelling', 'woman'],
     // The two small lines above the headline, and the two buttons (owner's wording).
     kickers: ['RADWA BROADCAST · SPECIAL EDITION', 'CREATIVE INDUSTRY REPORT · EPISODE 001'],
     watch: 'KEEP WATCHING',
@@ -179,7 +183,7 @@ export const site = {
 
   // Project page: the two links are the owner's wording; the three credit labels are interface
   // text written during the build. The role is labelled with the section name THE BYLINE.
-  projectPage: { back: 'BACK TO WORK', next: 'NEXT PROJECT', brand: 'Brand', dates: 'Dates', viewDesign: 'Design viewer' },
+  projectPage: { back: 'BACK TO WORK', next: 'NEXT PROJECT', brand: 'Brand', dates: 'Dates', viewDesign: 'Design viewer', carouselLabel: 'CAROUSEL', carouselSlide: 'carousel slide' },
 
   // Home page wording given by the owner; 'frame' labels the counter on the story photo.
   homePage: {
@@ -212,14 +216,14 @@ export const site = {
   story: {
     title: 'THE STORY BEHIND THE IDEAS',
     paragraphs: [
-      "I'm Radwa — a Social Media Specialist, Content Creator, and Team Leader with a passion for turning ideas into meaningful experiences.",
+      "I'm Radwa, a Social Media Specialist, Content Creator, and Team Leader with a passion for turning ideas into meaningful experiences.",
       "I love photography, creative thinking, and exploring new ways to tell stories. For me, creativity isn't just about making things look good; it's about making them feel right, communicate clearly, and leave an impact.",
     ],
   },
 
   teaser: {
     title: "AND THAT'S JUST THE HEADLINE.",
-    text: "If you've made it this far, you're probably curious to see what's beyond the introduction. Good news — the best stories are yet to come.",
+    text: "If you've made it this far, you're probably curious to see what's beyond the introduction. Good news: the best stories are yet to come.",
     cta: 'KEEP WATCHING. THE STORY CONTINUES →',
   },
 
@@ -238,6 +242,8 @@ export const site = {
       'I had the opportunity to train Turkish participants in marketing, delivering educational sessions designed to share my experience, simplify marketing concepts, and help them develop a better understanding of the field.',
       'It was an experience that allowed me to step beyond execution and take on the role of an educator, mentor, and knowledge sharer.',
     ],
+    // Words of the first paragraph that get the ink circle (the text itself is never edited).
+    mark: ['Turkish'],
   },
 
   letters: {
@@ -246,7 +252,7 @@ export const site = {
       {
         // Final decision: the sender stays anonymous.
         sender: 'A member of the Turkish team',
-        text: 'Helloo radwaa how are youu I was wondering about you and your friends—how are you? Is everything going well? I also want to express my gratitude to you once again; thank you so much for everything you have done for me. I am especially grateful for the kindness you have always shown me. You are a wonderful person, as is your entire team. I have often told my family what a great person you are and how excellent your team members are. Radwa, I hope you live the life you desire, filled with goodness that matches the purity of your heart. You have always been kind to me and have been incredibly helpful in advancing my career.',
+        text: 'Helloo radwaa how are youu I was wondering about you and your friends, how are you? Is everything going well? I also want to express my gratitude to you once again; thank you so much for everything you have done for me. I am especially grateful for the kindness you have always shown me. You are a wonderful person, as is your entire team. I have often told my family what a great person you are and how excellent your team members are. Radwa, I hope you live the life you desire, filled with goodness that matches the purity of your heart. You have always been kind to me and have been incredibly helpful in advancing my career.',
       },
     ],
   },

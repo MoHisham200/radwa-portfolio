@@ -16,6 +16,7 @@
   --color-accent: #2D4A3E; /* dark green, used sparingly */
   --color-line: #C6C6C3; /* rules and quiet details */
   --color-soft: #D6D6D3; /* soft accent on dark */
+  --color-burgundy-bright: #A3343E; /* owner-approved: the ink mark on dark sections only */
 
   /* Names the components use, all taken from the theme above. */
   --paper: var(--color-surface);

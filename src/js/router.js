@@ -15,12 +15,15 @@ import { smooth } from './smooth.js';
 import { initFx, mountFx } from './fx.js';
 import { home } from './pages/home.js';
 import { work } from './pages/work.js';
+import { results } from './pages/results.js';
 import { project } from './pages/project.js';
 import { about } from './pages/about.js';
 import { contact } from './pages/contact.js';
 import { notFound } from './pages/not-found.js';
 
-const pages = { home, work, about, contact };
+const pages = { home, work, results, about, contact };
+const description = document.querySelector('meta[name="description"]');
+const defaultDescription = description?.getAttribute('content');
 const nav = header();
 const main = h('main', { id: 'main', tabindex: '-1' });
 const foot = footer();
@@ -48,6 +51,7 @@ function render() {
   const view = h('div', { class: 'view' }, page.nodes);
   main.replaceChildren(view);
   smooth.toTop();
+  description?.setAttribute('content', page.description ?? defaultDescription);
   document.title = route === 'home' ? page.title : `${page.title} · ${site.hero.masthead}`;
   cleanups = [mountMotion(view), mountStrips(view), watchVideos(view), page.mount?.(view), mountFx(view), page.destroy].filter(Boolean);
   const stage = view.querySelector('.hero');

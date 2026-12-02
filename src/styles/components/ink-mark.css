@@ -1,0 +1,16 @@
+/* The ink circle (src/js/ink-mark.js): a ring around one word that never moves the text. */
+.ink-word { position: relative; display: inline; margin-inline: .15em; white-space: nowrap; --ink: var(--color-primary); }
+/* On black sections the logo burgundy would sink in, so a brighter burgundy token is used. */
+.pj-dark .ink-word, .ab-dark .ink-word, .rs-dark .ink-word, .footer .ink-word, .home-closing .ink-word, .ink-on-dark .ink-word { --ink: var(--color-burgundy-bright); }
+/* The arrow: a wide curve on large screens, a short vertical one on phones. Colours come from a
+   gradient with a hard step, so one stroke is bright burgundy over dark and burgundy over light. */
+.ink-arrows { display: contents; }
+.ink-arrow { position: absolute; left: 50%; top: 0; overflow: visible; pointer-events: none; }
+.ink-arrow-wide { display: none; width: 40rem; height: 6rem; margin-left: -20rem; }
+.ink-arrow-tall { display: block; width: 3.75rem; height: 6rem; margin-left: -1.875rem; }
+@media (min-width: 48rem) { .ink-arrow-wide { display: block; } .ink-arrow-tall { display: none; } }
+.ink-arrow .ink-path { stroke-width: 2.5px; }
+.ink-stop-dark { stop-color: var(--color-burgundy-bright); }
+.ink-stop-light { stop-color: var(--color-primary); }
+.ink-ring { position: absolute; left: -.34em; top: -.5em; width: calc(100% + .68em); height: calc(100% + .74em); overflow: visible; transform: rotate(-3deg); pointer-events: none; }
+.ink-path { fill: none; stroke: var(--ink); stroke-width: max(1.5px, .07em); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; vector-effect: non-scaling-stroke; }

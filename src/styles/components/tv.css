@@ -31,3 +31,7 @@
 .tv-external { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; color: inherit; font: 500 var(--fs-label)/1.4 var(--f-detail); letter-spacing: .06em; }
 .tv-unit { display: grid; justify-items: center; align-content: start; gap: .25rem; width: min(100%, var(--tv-tall)); }
 .tv-unit-wide { width: min(100%, var(--tv-wide)); }
+/* Logo animation: the screen follows the video's own ratio; never wider than the file itself. */
+.tv-logo { width: min(100%, calc(var(--logo-w) * 1px + 1.5rem + 2px), calc((100svh - 9rem) * var(--logo-k) + 1.5rem + 2px)); }
+.tv-logo .tv-screen { aspect-ratio: var(--logo-r); }
+.tv-unit-logo { width: 100%; }

@@ -1,0 +1,57 @@
+/* ---------- Results: film chapters ---------- */
+.rs-head { display: grid; justify-items: center; padding-top: 8.5rem; padding-bottom: clamp(2.5rem, 5vw, 3.5rem); text-align: center; }
+.rs-heading { font-family: var(--f-head); font-weight: var(--head-weight); font-size: clamp(2.2rem, 10vw, 6.5rem); line-height: 1; letter-spacing: var(--head-track); text-transform: uppercase; }
+
+.rs-section { padding-block: clamp(3.5rem, 8vw, 6.5rem); border-top: 1px solid rgb(var(--rgb-ink) / 10%); }
+.rs-kicker { margin-bottom: 1.5rem; font: 600 var(--fs-label)/1.5 var(--f-detail); letter-spacing: .22em; text-transform: uppercase; color: var(--color-primary); }
+.rs-kicker::before { content: ""; display: inline-block; width: 2.25rem; height: 1px; margin-right: .9rem; vertical-align: middle; background: currentColor; }
+.rs-dark .rs-kicker { color: rgb(var(--rgb-cream) / 75%); }
+
+/* Title card: like the opening titles of a film. */
+.rs-dark { background: var(--color-secondary); color: var(--color-background); }
+.rs-dark :focus-visible { outline-color: var(--color-background); }
+.rs-title { padding-block: clamp(5rem, 14vw, 10rem); text-align: center; }
+.rs-title .wrap { display: grid; justify-items: center; gap: clamp(1.25rem, 3vw, 2rem); }
+.rs-label { font: 500 var(--fs-label)/1.5 var(--f-detail); letter-spacing: .3em; text-transform: uppercase; color: rgb(var(--rgb-cream) / 70%); }
+.rs-label::before, .rs-label::after { content: ""; display: inline-block; width: 2rem; height: 1px; margin-inline: .9rem; vertical-align: middle; background: var(--color-burgundy-bright); }
+.rs-title-text { max-width: 22ch; font-family: var(--f-head); font-weight: var(--head-weight); font-size: clamp(2rem, 7vw, 5rem); line-height: 1.08; text-transform: uppercase; text-wrap: balance; }
+.rs-subtitle { max-width: 40ch; font-size: var(--fs-lead); line-height: 1.7; color: rgb(var(--rgb-cream) / 75%); }
+
+/* The challenge: one large lead paragraph. */
+.rs-lead { max-width: 30ch; font-family: var(--f-head); font-weight: 300; font-size: clamp(1.45rem, 3.6vw, 2.6rem); line-height: 1.45; text-wrap: pretty; }
+
+/* The strategy: numbered rows; on wide screens a thin film-strip line carries the numbers. */
+.rs-intro { max-width: 46ch; margin-bottom: clamp(2rem, 4vw, 3rem); font-size: var(--fs-lead); line-height: 1.75; color: var(--color-text-muted); }
+.rs-steps { position: relative; margin: 0; padding: 0; list-style: none; }
+.rs-step { display: grid; gap: .5rem; padding-block: 1.35rem; border-top: 1px solid rgb(var(--rgb-ink) / 12%); }
+.rs-step:first-child { border-top: 0; padding-top: 0; }
+.rs-no { font: 500 .8125rem/1.4 var(--f-detail); letter-spacing: .18em; font-variant-numeric: tabular-nums; color: var(--color-primary); }
+.rs-step p { max-width: 62ch; font-size: var(--fs-body); line-height: 1.75; }
+.rs-step strong { font-weight: 600; }
+@media (min-width: 48rem) {
+  .rs-steps::before { content: ""; position: absolute; top: 0; bottom: 0; left: 1.75rem; width: 1px; background: rgb(var(--rgb-primary) / 55%); }
+  .rs-steps::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(1.75rem - 4px); width: 9px; background: repeating-linear-gradient(to bottom, rgb(var(--rgb-ink) / 26%) 0 1px, transparent 1px .9rem); pointer-events: none; }
+  .rs-step { grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline; gap: 1.75rem; border-top: 0; padding-block: 1.15rem; }
+  .rs-no { position: relative; z-index: 1; padding-block: .3rem; text-align: center; background: var(--color-background); }
+}
+
+/* The approach: a large pull quote. */
+.rs-approach { background: var(--color-surface); }
+.rs-quote { max-width: 34ch; margin: 0; padding-left: clamp(1.25rem, 3vw, 2.25rem); border-left: 2px solid var(--color-primary); }
+.rs-quote p { font-family: var(--f-head); font-weight: 250; font-size: clamp(1.35rem, 3.3vw, 2.35rem); line-height: 1.5; text-wrap: pretty; }
+
+/* The results: the dashboard on a projection screen, at its own shape and never cropped. */
+.rs-results { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.rs-results .wrap { display: grid; justify-items: center; }
+.rs-results .rs-kicker { justify-self: start; }
+.rs-projection { position: relative; width: min(100%, 100rem); }
+.rs-glow { position: absolute; inset: -6% -4%; background: radial-gradient(ellipse at center, rgb(var(--rgb-cream) / 15%), transparent 68%); pointer-events: none; }
+.rs-screen { position: relative; display: block; width: 100%; padding: .6rem; border: 1px solid rgb(var(--rgb-cream) / 30%); background: var(--color-secondary); cursor: zoom-in; box-shadow: 0 0 0 .4rem rgb(var(--rgb-shade) / 40%); }
+.rs-screen img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: contain; }
+.rs-screen:focus-visible { outline-offset: 6px; }
+.rs-result-line { max-width: 28ch; margin-top: clamp(1.75rem, 4vw, 2.75rem); font-family: var(--f-head); font-weight: 300; font-size: clamp(1.25rem, 3vw, 2rem); line-height: 1.5; text-align: center; text-wrap: balance; }
+
+/* The reel change between the case studies: two rows of holes and a cue mark. */
+.rs-change { position: relative; display: grid; gap: .7rem; padding-block: 1.1rem; overflow: hidden; background: var(--color-secondary); border-top: 1px solid rgb(var(--rgb-cream) / 14%); }
+.rs-change i { display: block; width: 130%; margin-left: -15%; height: .5rem; background: repeating-linear-gradient(90deg, rgb(var(--rgb-cream) / 62%) 0 .5rem, transparent .5rem 1.25rem); }
+.rs-change b { position: absolute; top: 50%; right: var(--gutter); width: .85rem; height: .85rem; margin-top: -.425rem; border: 2px solid var(--color-burgundy-bright); border-radius: 50%; }

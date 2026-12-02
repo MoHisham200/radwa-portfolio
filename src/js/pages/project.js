@@ -11,6 +11,7 @@ import { videoTv, facadeTv } from '../embeds.js';
 import { lightbox } from '../lightbox.js';
 import { carousel } from '../carousel.js';
 import { reels, soundSwitch } from '../reels.js';
+import { storyCarousel } from '../story-carousel.js';
 import { projectMotion } from '../project-motion.js';
 import { projectCard } from './work.js';
 
@@ -45,6 +46,15 @@ const story = (p) =>
     h('div', { class: 'wrap pj-story' },
       h('div', {}, kicker('h2', site.sections.story), p.headline && split('p', 'pj-headline', p.headline)),
       h('p', { class: 'pj-text', 'data-fade': '' }, p.story)));
+
+// The logo animation (Tjartii and Digitopia) plays alone on one TV at the video's real shape.
+const logoScreen = (p) => {
+  const item = media.projects[p.slug].logo;
+  if (!item) return null;
+  const name = `${p.name} · ${site.ui.logoReel}`;
+  return h('section', { class: 'pj-section pj-logo', 'aria-label': name },
+    h('div', { class: 'wrap' }, videoTv(item, 0, name, { logo: true })));
+};
 
 // Every video gets a screen: upright ones in the reels viewer, wide ones on their own below.
 function footage(p) {
@@ -92,6 +102,16 @@ function frontPages(p, viewer, images) {
       h('ul', { class: 'pj-grid', 'aria-label': site.social.allDesigns }, cells)));
 }
 
+// One Instagram carousel post, at the very end of the page (Sheraa only).
+function carouselPost(p) {
+  const items = media.projects[p.slug].carousel;
+  if (!items?.length) return null;
+  const post = storyCarousel(items, p.name);
+  const section = h('section', { class: 'pj-section pj-dark pj-carousel' },
+    h('div', { class: 'wrap' }, kicker('h2', text.carouselLabel), h('div', { 'data-fade': '' }, post.element)));
+  return { section, destroy: post.destroy };
+}
+
 const links = (p) => (p.links.length
   ? h('div', { class: 'wrap pj-links', 'data-fade': '' },
     p.links.map((link) => h('a', { class: 'pj-btn', href: link.url, target: '_blank', rel: 'noopener' }, `${p.name} · ${site.ui[link.type]} ↗`)))
@@ -114,10 +134,12 @@ export function project(p) {
       cards,
       h('div', { class: 'pj-next', 'data-fade': '' },
         h('a', { class: 'pj-btn pj-btn-solid', href: `#${others[0].slug}` }, `${text.next} →`))));
+  const post = carouselPost(p);
   return {
     title: p.name,
-    nodes: [head(p), story(p), footage(p), images.length ? frontPages(p, viewer, images) : null, links(p), more, viewer.element].filter(Boolean),
+    // Designs come first, then the videos; the logo animation, when there is one, opens the list.
+    nodes: [head(p), story(p), logoScreen(p), images.length ? frontPages(p, viewer, images) : null, footage(p), links(p), more, post?.section, viewer.element].filter(Boolean),
     mount: (view) => projectMotion(view, { cards }),
-    destroy: viewer.destroy,
+    destroy: () => { viewer.destroy(); post?.destroy(); },
   };
 }
